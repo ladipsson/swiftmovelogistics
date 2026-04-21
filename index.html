@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SwiftMove Logistics — Delivering Speed, Safety, and Trust</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #001f5b 0%, #0052CC 55%, #003d99 100%);
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding: 100px 5% 60px;
+  }
+  .hero-bg-pattern { position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(circle at 70% 30%, rgba(255,107,0,0.12) 0%, transparent 50%), radial-gradient(circle at 20% 80%, rgba(255,255,255,0.04) 0%, transparent 40%); }
+  .hero-grid { position: absolute; inset: 0; pointer-events: none; opacity: 0.04; background-image: linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px); background-size: 60px 60px; }
+  .hero-content { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; max-width: 1200px; margin: 0 auto; width: 100%; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,107,0,0.15); border: 1px solid rgba(255,107,0,0.4); color: #ffaa66; padding: 6px 16px; border-radius: 50px; font-size: 0.8rem; font-weight: 600; font-family: 'Poppins', sans-serif; margin-bottom: 1.5rem; width: fit-content; }
+  .hero-badge::before { content: '●'; font-size: 0.6rem; color: var(--orange); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+  .hero h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); font-weight: 900; color: var(--white); line-height: 1.1; margin-bottom: 1.4rem; letter-spacing: -0.02em; }
+  .hero h1 em { color: var(--orange); font-style: normal; }
+  .hero p { color: rgba(255,255,255,0.75); font-size: 1.05rem; line-height: 1.7; margin-bottom: 2.5rem; max-width: 500px; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .hero-btns .btn-secondary { background: rgba(255,255,255,0.1); color: var(--white); border: 1px solid rgba(255,255,255,0.3); backdrop-filter: blur(10px); }
+  .hero-btns .btn-secondary:hover { background: rgba(255,255,255,0.18); color: white; }
+  .hero-stats { display: flex; gap: 2rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.12); }
+  .stat-item .stat-num { font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 1.8rem; color: var(--white); }
+  .stat-item .stat-num span { color: var(--orange); }
+  .stat-item .stat-label { color: rgba(255,255,255,0.55); font-size: 0.8rem; margin-top: 2px; }
+
+  /* Hero visual */
+  .hero-visual { position: relative; display: flex; justify-content: center; align-items: center; }
+  .track-card { background: rgba(255,255,255,0.08); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.15); border-radius: 20px; padding: 2rem; width: 100%; max-width: 420px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); animation: floatUp 6s ease-in-out infinite; }
+  @keyframes floatUp { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+  .track-card h3 { color: var(--white); font-size: 1rem; margin-bottom: 1.2rem; font-weight: 600; opacity: 0.8; }
+  .track-input-row { display: flex; gap: 8px; margin-bottom: 1.5rem; }
+  .track-input { flex: 1; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; padding: 0.7rem 1rem; color: var(--white); font-family: 'Open Sans', sans-serif; font-size: 0.9rem; outline: none; }
+  .track-input::placeholder { color: rgba(255,255,255,0.4); }
+  .track-btn { background: var(--orange); color: var(--white); border: none; border-radius: 8px; padding: 0.7rem 1.2rem; font-weight: 700; cursor: pointer; font-family: 'Poppins', sans-serif; transition: background 0.2s; }
+  .track-btn:hover { background: var(--orange-light); }
+  .track-steps { display: flex; flex-direction: column; gap: 0; }
+  .track-step { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; position: relative; }
+  .track-step:not(:last-child)::after { content: ''; position: absolute; left: 13px; top: 34px; width: 2px; height: calc(100% - 10px); background: rgba(255,255,255,0.15); }
+  .step-dot { width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; position: relative; z-index: 1; }
+  .step-dot.done { background: #22c55e; color: white; }
+  .step-dot.active { background: var(--orange); color: white; animation: pulseRing 1.5s infinite; }
+  .step-dot.pending { background: rgba(255,255,255,0.15); color: rgba(255,255,255,0.4); }
+  @keyframes pulseRing { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,107,0,0.5); } 50% { box-shadow: 0 0 0 8px rgba(255,107,0,0); } }
+  .step-info { padding-top: 4px; }
+  .step-title { color: var(--white); font-weight: 600; font-size: 0.85rem; font-family: 'Poppins', sans-serif; }
+  .step-time { color: rgba(255,255,255,0.45); font-size: 0.75rem; margin-top: 2px; }
+  .floating-badge { position: absolute; background: var(--white); border-radius: 12px; padding: 10px 14px; box-shadow: 0 8px 30px rgba(0,0,0,0.2); display: flex; align-items: center; gap: 8px; font-family: 'Poppins', sans-serif; }
+  .floating-badge.top-right { top: -20px; right: -20px; }
+  .floating-badge.bottom-left { bottom: -15px; left: -20px; }
+  .badge-icon { font-size: 1.2rem; }
+  .badge-text { font-size: 0.75rem; font-weight: 700; color: var(--text); }
+  .badge-sub { font-size: 0.65rem; color: var(--gray-dark); }
+
+  /* Services preview */
+  .services { background: var(--white); }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .service-card { border: 1px solid #e5e7eb; border-radius: 16px; padding: 2rem; transition: all 0.3s; position: relative; overflow: hidden; background: var(--white); }
+  .service-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--blue), var(--orange)); transform: scaleX(0); transform-origin: left; transition: transform 0.3s; }
+  .service-card:hover { box-shadow: 0 12px 40px rgba(0,82,204,0.12); transform: translateY(-4px); border-color: transparent; }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon { width: 56px; height: 56px; border-radius: 14px; background: linear-gradient(135deg, var(--blue), var(--blue-light)); display: flex; align-items: center; justify-content: center; font-size: 1.6rem; margin-bottom: 1.2rem; }
+  .service-card:nth-child(2n) .service-icon { background: linear-gradient(135deg, var(--orange), var(--orange-light)); }
+  .service-card h3 { font-size: 1.1rem; font-weight: 700; color: var(--text); margin-bottom: 0.6rem; }
+  .service-card p { color: var(--gray-dark); font-size: 0.9rem; line-height: 1.65; margin-bottom: 1.2rem; }
+  .service-tag { display: inline-block; background: var(--gray); color: var(--blue); padding: 4px 12px; border-radius: 50px; font-size: 0.75rem; font-weight: 600; font-family: 'Poppins', sans-serif; }
+
+  /* How it works */
+  .how { background: var(--gray); }
+  .steps-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0; position: relative; }
+  .steps-row::before { content: ''; position: absolute; top: 38px; left: 10%; right: 10%; height: 2px; background: repeating-linear-gradient(90deg, var(--blue) 0, var(--blue) 20px, transparent 20px, transparent 40px); opacity: 0.2; z-index: 0; }
+  .step-box { text-align: center; padding: 2rem 1.5rem; position: relative; z-index: 1; }
+  .step-num { width: 76px; height: 76px; border-radius: 50%; background: var(--white); border: 3px solid var(--blue); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.2rem; font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 1.4rem; color: var(--blue); box-shadow: 0 4px 20px rgba(0,82,204,0.15); transition: all 0.3s; }
+  .step-box:hover .step-num { background: var(--blue); color: white; transform: scale(1.08); }
+  .step-box h3 { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: 0.5rem; }
+  .step-box p { color: var(--gray-dark); font-size: 0.875rem; line-height: 1.6; }
+
+  /* Testimonials */
+  .testimonials { background: var(--gray); }
+  .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+  .testi-card { background: var(--white); border-radius: 16px; padding: 2rem; border: 1px solid #e5e7eb; transition: all 0.3s; }
+  .testi-card:hover { box-shadow: 0 10px 35px rgba(0,82,204,0.1); transform: translateY(-3px); }
+  .stars { color: #f59e0b; font-size: 1rem; margin-bottom: 1rem; letter-spacing: 2px; }
+  .testi-text { color: var(--text-light); font-size: 0.9rem; line-height: 1.7; margin-bottom: 1.5rem; font-style: italic; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .author-avatar { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.1rem; color: white; font-family: 'Poppins', sans-serif; flex-shrink: 0; }
+  .author-name { font-weight: 700; font-size: 0.9rem; color: var(--text); font-family: 'Poppins', sans-serif; }
+  .author-role { font-size: 0.78rem; color: var(--gray-dark); }
+
+  @media (max-width: 900px) { .hero-content { grid-template-columns: 1fr; gap: 2.5rem; } .hero-visual { order: -1; } .floating-badge { display: none; } .hero-stats { flex-wrap: wrap; gap: 1rem; } }
+  @media (max-width: 640px) { .steps-row::before { display: none; } }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="index.html" class="logo"><div class="logo-icon"></div><span class="logo-text">Swift<span>Move</span></span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="services.html">Services</a></li>
+    <li><a href="how-it-works.html">How It Works</a></li>
+    <li><a href="coverage.html">Coverage</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="booking.html" class="nav-cta">Book a Delivery</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="fade-in">
+      <div class="hero-badge">Nigeria's Fastest Logistics Network</div>
+      <h1>Delivering <em>Speed,</em> Safety, and Trust.</h1>
+      <p>Same-day courier, eCommerce fulfillment, and last-mile delivery across Nigeria — powered by real-time tracking and a network that never sleeps.</p>
+      <div class="hero-btns">
+        <a href="booking.html" class="btn-primary">📦 Book a Delivery</a>
+        <a href="#" class="btn-secondary" onclick="openTrackModal(); return false;">🔍 Track Parcel</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item"><div class="stat-num">36<span>+</span></div><div class="stat-label">States Covered</div></div>
+        <div class="stat-item"><div class="stat-num">50k<span>+</span></div><div class="stat-label">Deliveries Monthly</div></div>
+        <div class="stat-item"><div class="stat-num">99<span>%</span></div><div class="stat-label">On-Time Rate</div></div>
+      </div>
+    </div>
+    <div class="hero-visual fade-in">
+      <div class="track-card">
+        <h3>📡 Live Parcel Tracking</h3>
+        <div class="track-input-row">
+          <input class="track-input" type="text" placeholder="Enter tracking ID e.g. SW-2025-1089" id="heroTrackInput">
+          <button class="track-btn" onclick="openTrackModal(document.getElementById('heroTrackInput').value)">Track</button>
+        </div>
+        <div class="track-steps">
+          <div class="track-step"><div class="step-dot done">✓</div><div class="step-info"><div class="step-title">Order Received</div><div class="step-time">Lagos Hub • 8:14 AM</div></div></div>
+          <div class="track-step"><div class="step-dot done">✓</div><div class="step-info"><div class="step-title">Picked Up</div><div class="step-time">Ikeja, Lagos • 9:45 AM</div></div></div>
+          <div class="track-step"><div class="step-dot active">🚚</div><div class="step-info"><div class="step-title">In Transit</div><div class="step-time">En route to Abuja • 12:30 PM</div></div></div>
+          <div class="track-step"><div class="step-dot pending">4</div><div class="step-info"><div class="step-title">Out for Delivery</div><div class="step-time">Estimated 4:00 PM</div></div></div>
+        </div>
+      </div>
+      <div class="floating-badge top-right"><span class="badge-icon">⚡</span><div><div class="badge-text">Same-Day</div><div class="badge-sub">Lagos Delivery</div></div></div>
+      <div class="floating-badge bottom-left"><span class="badge-icon">🛡️</span><div><div class="badge-text">₦2M Insured</div><div class="badge-sub">Every Package</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRACK BAR -->
+<div class="track-section">
+  <div class="track-inner">
+    <h2>🔍 Track Your Delivery</h2>
+    <div class="track-bar">
+      <input type="text" placeholder="Enter tracking number e.g. SW-2025-8834" id="mainTrackInput">
+      <button onclick="openTrackModal(document.getElementById('mainTrackInput').value)">Track Now</button>
+    </div>
+    <div class="track-features">
+      <div class="track-feature">Real-time updates</div>
+      <div class="track-feature">SMS alerts</div>
+      <div class="track-feature">Delivery proof</div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES PREVIEW -->
+<section class="services">
+  <div class="container">
+    <div class="section-header centered fade-in">
+      <div class="section-label">Our Services</div>
+      <h2 class="section-title">Everything Your Business <em>Needs</em></h2>
+      <p class="section-sub">From same-day personal deliveries to large-scale eCommerce fulfillment — we have a solution built for you.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card fade-in"><div class="service-icon">⚡</div><h3>Same-Day Delivery</h3><p>Place your order before 12PM and we'll deliver within Lagos and major cities before 6PM.</p><span class="service-tag">Lagos Intra-City</span></div>
+      <div class="service-card fade-in"><div class="service-icon">🛒</div><h3>eCommerce Fulfillment</h3><p>End-to-end fulfillment for online stores — warehousing, picking, packing, and nationwide shipping.</p><span class="service-tag">Shopify • WooCommerce</span></div>
+      <div class="service-card fade-in"><div class="service-icon">📍</div><h3>Last-Mile Delivery</h3><p>We reach where others don't. Doorstep delivery to residential addresses in 36 states across Nigeria.</p><span class="service-tag">Nationwide</span></div>
+      <div class="service-card fade-in"><div class="service-icon">🏢</div><h3>Corporate Logistics</h3><p>Dedicated account managers, bulk delivery contracts, and SLA-backed guarantees for enterprise clients.</p><span class="service-tag">Enterprise SLA</span></div>
+      <div class="service-card fade-in"><div class="service-icon">🏪</div><h3>SME Express</h3><p>Affordable, flexible delivery plans designed for small businesses and social commerce sellers.</p><span class="service-tag">Pay-as-you-go</span></div>
+      <div class="service-card fade-in"><div class="service-icon">📦</div><h3>Warehousing & Storage</h3><p>Secure, temperature-controlled warehousing in Lagos, Abuja, and Port Harcourt.</p><span class="service-tag">3 Locations</span></div>
+    </div>
+    <div style="text-align:center; margin-top:2.5rem;"><a href="services.html" class="btn-primary">View All Services →</a></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS PREVIEW -->
+<section class="how">
+  <div class="container">
+    <div class="section-header centered fade-in">
+      <div class="section-label">How It Works</div>
+      <h2 class="section-title">4 Steps to <em>Seamless</em> Delivery</h2>
+    </div>
+    <div class="steps-row">
+      <div class="step-box fade-in"><div class="step-num">1</div><h3>Book Online</h3><p>Fill our quick booking form or call us. Schedule same-day or next-day pickup.</p></div>
+      <div class="step-box fade-in"><div class="step-num">2</div><h3>We Pick Up</h3><p>Our rider arrives at your address within 60 minutes, package securely collected.</p></div>
+      <div class="step-box fade-in"><div class="step-num">3</div><h3>Track in Real-Time</h3><p>Get instant SMS and app notifications at every stage of your delivery.</p></div>
+      <div class="step-box fade-in"><div class="step-num">4</div><h3>Delivered & Confirmed</h3><p>Recipient receives package with proof-of-delivery photo and digital signature.</p></div>
+    </div>
+    <div style="text-align:center; margin-top:2.5rem;"><a href="how-it-works.html" class="btn-secondary">Learn More →</a></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="container">
+    <div class="section-header centered fade-in">
+      <div class="section-label">Testimonials</div>
+      <h2 class="section-title">Trusted by <em>Thousands</em> of Businesses</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card fade-in"><div class="stars">★★★★★</div><p class="testi-text">"SwiftMove transformed our online store's delivery experience. Our customers in Lagos and Abuja now get same-day delivery consistently."</p><div class="testi-author"><div class="author-avatar" style="background:var(--blue);">AN</div><div><div class="author-name">Adaeze Nwosu</div><div class="author-role">Founder, StyleHub Nigeria</div></div></div></div>
+      <div class="testi-card fade-in"><div class="stars">★★★★★</div><p class="testi-text">"SwiftMove's Business Plan cut my delivery costs by 40%. The tracking feature is phenomenal — my customers love the live updates!"</p><div class="testi-author"><div class="author-avatar" style="background:var(--orange);">KO</div><div><div class="author-name">Kunle Oladele</div><div class="author-role">CEO, Lagos Fresh Groceries</div></div></div></div>
+      <div class="testi-card fade-in"><div class="stars">★★★★★</div><p class="testi-text">"We ship medical supplies across Nigeria and reliability is non-negotiable. SwiftMove delivers to our partner hospitals on time, every time."</p><div class="testi-author"><div class="author-avatar" style="background:#22c55e;">FA</div><div><div class="author-name">Dr. Funmi Abiodun</div><div class="author-role">Operations Director, MediLink Nigeria</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<div class="partners">
+  <div class="partners-inner">
+    <h3>Trusted payment & platform partners</h3>
+    <div class="partners-row">
+      <div class="partner-logo paystack">Paystack</div>
+      <div class="partner-logo flutter">Flutterwave</div>
+      <div class="partner-logo">Shopify</div>
+      <div class="partner-logo">WooCommerce</div>
+      <div class="partner-logo">Jumia</div>
+      <div class="partner-logo">Konga</div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-banner">
+  <h2>Start Shipping Smarter Today 🚀</h2>
+  <p>Join 10,000+ Nigerian businesses that trust SwiftMove for reliable, fast delivery nationwide.</p>
+  <div class="cta-banner-btns">
+    <a href="booking.html" class="btn-white">Book a Delivery</a>
+    <a href="tel:+2348001234567" class="btn-outline-white">📞 Call: 0800-SWIFTMOVE</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo"><div class="logo-icon"></div><span class="logo-text">Swift<span>Move</span></span></a>
+      <p class="footer-tagline">Delivering Speed, Safety, and Trust across Nigeria. Technology-driven logistics for modern businesses.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn">in</a><a href="#" class="social-btn">𝕏</a><a href="#" class="social-btn">f</a><a href="#" class="social-btn">▶</a><a href="#" class="social-btn">📷</a>
+      </div>
+    </div>
+    <div><h4>Services</h4><ul><li><a href="services.html">Same-Day Delivery</a></li><li><a href="services.html">eCommerce Fulfillment</a></li><li><a href="services.html">Last-Mile Delivery</a></li><li><a href="services.html">Corporate Logistics</a></li><li><a href="services.html">Warehousing</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="#">About SwiftMove</a></li><li><a href="#">Careers</a></li><li><a href="#">Press & Media</a></li><li><a href="#">Partner With Us</a></li><li><a href="#">Blog</a></li></ul></div>
+    <div><h4>Contact</h4><div class="footer-contact"><div class="contact-item"><span>📞</span><span>0800-SWIFTMOVE</span></div><div class="contact-item"><span>📧</span><span>hello@swiftmovelogistics.ng</span></div><div class="contact-item"><span>💬</span><span>WhatsApp: +234 801 234 5678</span></div><div class="contact-item"><span>📍</span><span>7 Logistics Way, Ikeja, Lagos</span></div></div></div>
+  </div>
+  <div class="footer-bottom"><span>© 2025 SwiftMove Logistics Ltd. All rights reserved.</span><span>Privacy Policy · Terms of Service</span></div>
+</footer>
+
+<!-- TRACK MODAL -->
+<div class="modal-overlay" id="trackModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeTrackModal()">✕</button>
+    <h3>📡 Parcel Tracking</h3>
+    <p>Live status for: <strong id="modalTrackId">SW-2025-8834</strong></p>
+    <div class="track-result-details">
+      <div class="track-status-badge">● In Transit — On Schedule</div>
+      <div class="track-detail-row"><strong>From</strong><span>Ikeja, Lagos</span></div>
+      <div class="track-detail-row"><strong>To</strong><span>Garki, Abuja</span></div>
+      <div class="track-detail-row"><strong>Est. Arrival</strong><span>Today, 4:30 PM</span></div>
+      <div class="track-detail-row"><strong>Last Update</strong><span>12:45 PM — Ogun State Hub</span></div>
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

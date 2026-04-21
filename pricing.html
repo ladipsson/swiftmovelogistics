@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pricing — SwiftMove Logistics</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; align-items: start; }
+  .pricing-card { border: 2px solid #e5e7eb; border-radius: 20px; padding: 2.5rem 2rem; position: relative; overflow: hidden; background: var(--white); transition: all 0.3s; }
+  .pricing-card.featured { border-color: var(--blue); background: linear-gradient(160deg, #f0f5ff 0%, #fff 60%); box-shadow: 0 12px 50px rgba(0,82,204,0.18); }
+  .pricing-card:not(.featured):hover { border-color: var(--blue); box-shadow: 0 8px 30px rgba(0,82,204,0.1); transform: translateY(-4px); }
+  .popular-tag { position: absolute; top: 18px; right: 18px; background: var(--orange); color: white; padding: 4px 12px; border-radius: 50px; font-size: 0.72rem; font-weight: 700; font-family: 'Poppins', sans-serif; }
+  .plan-name { font-size: 0.85rem; font-weight: 600; color: var(--gray-dark); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.8rem; }
+  .plan-price { font-family: 'Poppins', sans-serif; font-weight: 900; font-size: 2.4rem; color: var(--text); margin-bottom: 0.3rem; }
+  .plan-price span { font-size: 1rem; font-weight: 500; color: var(--gray-dark); }
+  .plan-desc { color: var(--gray-dark); font-size: 0.875rem; margin-bottom: 1.8rem; }
+  .plan-features { list-style: none; text-align: left; margin-bottom: 2rem; }
+  .plan-features li { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid #f3f4f6; font-size: 0.875rem; }
+  .plan-features li::before { content: '✓'; color: #22c55e; font-weight: 700; flex-shrink: 0; }
+  .plan-features li.no::before { content: '✗'; color: #e5e7eb; }
+  .plan-features li.no { color: #d1d5db; }
+  .btn-plan { width: 100%; padding: 0.85rem; border-radius: 10px; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 0.95rem; cursor: pointer; border: 2px solid var(--blue); transition: all 0.2s; }
+  .btn-plan-outline { background: transparent; color: var(--blue); }
+  .btn-plan-outline:hover { background: var(--blue); color: white; }
+  .btn-plan-fill { background: var(--blue); color: white; box-shadow: 0 4px 20px rgba(0,82,204,0.3); }
+  .btn-plan-fill:hover { background: var(--blue-dark); }
+  .btn-plan-orange { background: var(--orange); color: white; border-color: var(--orange); }
+  .btn-plan-orange:hover { background: var(--orange-light); }
+
+  /* Rate table */
+  .rates { background: var(--gray); }
+  .rate-table-wrap { overflow-x: auto; border-radius: 16px; border: 1px solid #e5e7eb; background: white; }
+  table { width: 100%; border-collapse: collapse; }
+  thead tr { background: var(--blue); }
+  thead th { padding: 1rem 1.2rem; color: white; font-family: 'Poppins', sans-serif; font-size: 0.85rem; font-weight: 700; text-align: left; white-space: nowrap; }
+  tbody tr { border-bottom: 1px solid #f3f4f6; transition: background 0.15s; }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: #f8faff; }
+  tbody td { padding: 0.9rem 1.2rem; font-size: 0.875rem; color: var(--text-light); }
+  tbody td:first-child { font-weight: 600; color: var(--text); font-family: 'Poppins', sans-serif; }
+  .price-cell { font-family: 'Poppins', sans-serif; font-weight: 700; color: var(--blue); }
+  .badge-sm { display: inline-block; padding: 2px 8px; border-radius: 50px; font-size: 0.7rem; font-weight: 600; }
+  .badge-green { background: #dcfce7; color: #15803d; }
+  .badge-orange { background: rgba(255,107,0,0.1); color: var(--orange); }
+
+  /* Addons */
+  .addons { background: var(--white); }
+  .addons-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; }
+  .addon-card { border: 1px solid #e5e7eb; border-radius: 14px; padding: 1.5rem; display: flex; gap: 14px; align-items: flex-start; transition: all 0.2s; }
+  .addon-card:hover { border-color: var(--blue); box-shadow: 0 6px 25px rgba(0,82,204,0.1); }
+  .addon-icon { font-size: 1.5rem; flex-shrink: 0; }
+  .addon-text h4 { font-size: 0.9rem; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+  .addon-text p { font-size: 0.8rem; color: var(--gray-dark); line-height: 1.5; }
+  .addon-price { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 0.85rem; color: var(--orange); margin-top: 6px; }
+
+  /* Comparison toggle */
+  .toggle-row { display: flex; gap: 0; background: var(--gray); border-radius: 10px; padding: 4px; width: fit-content; margin: 0 auto 3rem; }
+  .toggle-btn { padding: 8px 24px; border-radius: 8px; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 0.875rem; cursor: pointer; border: none; background: transparent; color: var(--gray-dark); transition: all 0.2s; }
+  .toggle-btn.active { background: var(--white); color: var(--blue); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+
+  @media (max-width: 768px) { .pricing-card.featured { transform: none; } }
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="index.html" class="logo"><div class="logo-icon"></div><span class="logo-text">Swift<span>Move</span></span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="services.html">Services</a></li>
+    <li><a href="how-it-works.html">How It Works</a></li>
+    <li><a href="coverage.html">Coverage</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="booking.html" class="nav-cta">Book a Delivery</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-content">
+    <div class="breadcrumb"><a href="index.html">Home</a> › <span>Pricing</span></div>
+    <h1>Transparent Pricing, <em>Zero Surprises</em></h1>
+    <p>No hidden fees, no confusing tiers. Pay only for what you ship — with flexible plans that scale as your business grows.</p>
+  </div>
+</div>
+
+<!-- PLANS -->
+<section style="background:var(--white);">
+  <div class="container">
+    <div class="section-header centered fade-in">
+      <div class="section-label">Delivery Plans</div>
+      <h2 class="section-title">Choose Your <em>Plan</em></h2>
+      <p class="section-sub">All plans include insurance cover, real-time tracking, and proof of delivery as standard.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card fade-in">
+        <div class="plan-name">Basic</div>
+        <div class="plan-price">₦1,500 <span>/ delivery</span></div>
+        <div class="plan-desc">Perfect for individuals and occasional senders within Lagos and nearby states.</div>
+        <ul class="plan-features">
+          <li>Same-day Lagos intra-city</li>
+          <li>SMS tracking updates</li>
+          <li>Up to 5kg package weight</li>
+          <li>₦500,000 insurance cover</li>
+          <li>Proof of delivery (photo)</li>
+          <li>WhatsApp support (9AM–6PM)</li>
+          <li class="no">Priority pickup</li>
+          <li class="no">Cash-on-delivery</li>
+          <li class="no">Dedicated account manager</li>
+        </ul>
+        <button class="btn-plan btn-plan-outline" onclick="location.href='booking.html'">Get Started</button>
+      </div>
+      <div class="pricing-card featured fade-in">
+        <div class="popular-tag">Most Popular</div>
+        <div class="plan-name">Business</div>
+        <div class="plan-price">₦750 <span>/ delivery</span></div>
+        <div class="plan-desc">Ideal for SMEs and online stores processing 50–500 deliveries monthly.</div>
+        <ul class="plan-features">
+          <li>Nationwide delivery (all 36 states)</li>
+          <li>Real-time GPS tracking</li>
+          <li>Up to 20kg package weight</li>
+          <li>₦1,500,000 insurance cover</li>
+          <li>Proof of delivery (photo + signature)</li>
+          <li>WhatsApp + Phone support (7AM–10PM)</li>
+          <li>Priority pickup (60 min)</li>
+          <li>Cash-on-delivery (1.5% fee)</li>
+          <li class="no">Dedicated account manager</li>
+        </ul>
+        <button class="btn-plan btn-plan-fill" onclick="location.href='booking.html'">Start Shipping</button>
+      </div>
+      <div class="pricing-card fade-in">
+        <div class="plan-name">Enterprise</div>
+        <div class="plan-price">Custom</div>
+        <div class="plan-desc">For eCommerce brands and corporates with 500+ monthly deliveries and custom SLA needs.</div>
+        <ul class="plan-features">
+          <li>Unlimited delivery volume</li>
+          <li>Custom SLA & route agreement</li>
+          <li>Bulk rate discounts (up to 60% off)</li>
+          <li>₦2,000,000 insurance cover per parcel</li>
+          <li>Full delivery analytics dashboard</li>
+          <li>24/7 priority support line</li>
+          <li>Priority pickup (30 min)</li>
+          <li>Cash-on-delivery management</li>
+          <li>Dedicated account manager</li>
+        </ul>
+        <button class="btn-plan btn-plan-orange" onclick="location.href='booking.html'">Contact Sales</button>
+      </div>
+    </div>
+    <p style="text-align:center; color:var(--gray-dark); font-size:0.85rem; margin-top:2rem;">* Rates shown are starting prices. Final price depends on distance, weight, and delivery speed. Get an instant quote in our booking form.</p>
+  </div>
+</section>
+
+<!-- RATE TABLE -->
+<section class="rates">
+  <div class="container">
+    <div class="section-header centered fade-in">
+      <div class="section-label">Rate Calculator Guide</div>
+      <h2 class="section-title">Standard <em>Delivery Rates</em></h2>
+      <p class="section-sub">Estimated pricing by route for the Business Plan. Rates scale with weight and urgency.</p>
+    </div>
+    <div class="rate-table-wrap fade-in">
+      <table>
+        <thead>
+          <tr>
+            <th>Route</th>
+            <th>Distance</th>
+            <th>Standard (3 Days)</th>
+            <th>Express (Next-Day)</th>
+            <th>Same-Day</th>
+            <th>Delivery Type</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Lagos → Abuja</td><td>~750 km</td><td class="price-cell">₦2,500</td><td class="price-cell">₦4,500</td><td>—</td><td><span class="badge-sm badge-green">Nationwide</span></td></tr>
+          <tr><td>Lagos Intra-City</td><td>0–30 km</td><td>—</td><td class="price-cell">₦1,200</td><td class="price-cell">₦1,500</td><td><span class="badge-sm badge-orange">Same-Day</span></td></tr>
+          <tr><td>Lagos → Port Harcourt</td><td>~540 km</td><td class="price-cell">₦2,200</td><td class="price-cell">₦3,800</td><td>—</td><td><span class="badge-sm badge-green">Nationwide</span></td></tr>
+          <tr><td>Lagos → Kano</td><td>~1,140 km</td><td class="price-cell">₦3,500</td><td class="price-cell">₦6,000</td><td>—</td><td><span class="badge-sm badge-green">Nationwide</span></td></tr>
+          <tr><td>Lagos → Ibadan</td><td>~130 km</td><td class="price-cell">₦1,500</td><td class="price-cell">₦2,200</td><td class="price-cell">₦2,800</td><td><span class="badge-sm badge-orange">Express Zone</span></td></tr>
+          <tr><td>Abuja → Kano</td><td>~330 km</td><td class="price-cell">₦2,000</td><td class="price-cell">₦3,200</td><td>—</td><td><span class="badge-sm badge-green">Nationwide</span></td></tr>
+          <tr><td>PH → Enugu</td><td>~200 km</td><td class="price-cell">₦1,800</td><td class="price-cell">₦2,800</td><td>—</td><td><span class="badge-sm badge-green">Nationwide</span></td></tr>
+          <tr><td>Abuja Intra-City</td><td>0–25 km</td><td>—</td><td class="price-cell">₦1,200</td><td class="price-cell">₦1,500</td><td><span class="badge-sm badge-orange">Same-Day</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="color:var(--gray-dark); font-size:0.8rem; margin-top:1rem; text-align:center;">Rates above are for packages up to 5kg. Add ₦150 per additional kg. Bulky items (>20kg) quoted separately.</p>
+  </div>
+</section>
+
+<!-- ADD-ONS -->
+<section class="addons">
+  <div class="container">
+    <div class="section-header centered fade-in">
+      <div class="section-label">Add-On Services</div>
+      <h2 class="section-title">Optional <em>Extras</em></h2>
+      <p class="section-sub">Customize your delivery with these additional services at checkout.</p>
+    </div>
+    <div class="addons-grid">
+      <div class="addon-card fade-in"><span class="addon-icon">🔒</span><div class="addon-text"><h4>Signature Required</h4><p>Delivery only completed with recipient's digital signature collected on rider's device.</p><div class="addon-price">₦200 extra</div></div></div>
+      <div class="addon-card fade-in"><span class="addon-icon">💵</span><div class="addon-text"><h4>Cash-on-Delivery (COD)</h4><p>Rider collects payment from recipient. Remitted to you within 24 hours via bank transfer.</p><div class="addon-price">1.5% of order value</div></div></div>
+      <div class="addon-card fade-in"><span class="addon-icon">🕐</span><div class="addon-text"><h4>Time-Slot Delivery</h4><p>Schedule delivery within a specific 2-hour window of your choosing (e.g. 9AM–11AM).</p><div class="addon-price">₦500 extra</div></div></div>
+      <div class="addon-card fade-in"><span class="addon-icon">📸</span><div class="addon-text"><h4>Unboxing Verification</h4><p>Rider records a short video of package being handed to recipient — for high-value items.</p><div class="addon-price">₦300 extra</div></div></div>
+      <div class="addon-card fade-in"><span class="addon-icon">🔄</span><div class="addon-text"><h4>Return Pickup</h4><p>We collect returned items from recipient and bring back to sender within 24–48 hours.</p><div class="addon-price">50% of delivery fee</div></div></div>
+      <div class="addon-card fade-in"><span class="addon-icon">🌡️</span><div class="addon-text"><h4>Cold-Chain Delivery</h4><p>Temperature-controlled transport for food, medication, or beauty products. Lagos only.</p><div class="addon-price">₦800 extra</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-banner">
+  <h2>Get an Instant Quote 💬</h2>
+  <p>Not sure which plan fits you? Fill the booking form and we'll recommend the best option and give you an exact price.</p>
+  <div class="cta-banner-btns">
+    <a href="booking.html" class="btn-white">Get My Quote</a>
+    <a href="tel:+2348001234567" class="btn-outline-white">📞 Talk to Sales</a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><a href="index.html" class="logo"><div class="logo-icon"></div><span class="logo-text">Swift<span>Move</span></span></a><p class="footer-tagline">Delivering Speed, Safety, and Trust across Nigeria.</p><div class="footer-socials"><a href="#" class="social-btn">in</a><a href="#" class="social-btn">𝕏</a><a href="#" class="social-btn">f</a><a href="#" class="social-btn">▶</a><a href="#" class="social-btn">📷</a></div></div>
+    <div><h4>Services</h4><ul><li><a href="services.html">Same-Day Delivery</a></li><li><a href="services.html">eCommerce Fulfillment</a></li><li><a href="services.html">Last-Mile Delivery</a></li><li><a href="services.html">Corporate Logistics</a></li><li><a href="services.html">Warehousing</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="#">About SwiftMove</a></li><li><a href="#">Careers</a></li><li><a href="how-it-works.html">How It Works</a></li><li><a href="coverage.html">Coverage Map</a></li><li><a href="#">Blog</a></li></ul></div>
+    <div><h4>Contact</h4><div class="footer-contact"><div class="contact-item"><span>📞</span><span>0800-SWIFTMOVE</span></div><div class="contact-item"><span>📧</span><span>hello@swiftmovelogistics.ng</span></div><div class="contact-item"><span>💬</span><span>WhatsApp: +234 801 234 5678</span></div><div class="contact-item"><span>📍</span><span>7 Logistics Way, Ikeja, Lagos</span></div></div></div>
+  </div>
+  <div class="footer-bottom"><span>© 2025 SwiftMove Logistics Ltd. All rights reserved.</span><span>Privacy Policy · Terms of Service</span></div>
+</footer>
+
+<div class="modal-overlay" id="trackModal"><div class="modal"><button class="modal-close" onclick="closeTrackModal()">✕</button><h3>📡 Parcel Tracking</h3><p>Live status for: <strong id="modalTrackId">SW-2025-8834</strong></p><div class="track-result-details"><div class="track-status-badge">● In Transit — On Schedule</div><div class="track-detail-row"><strong>From</strong><span>Ikeja, Lagos</span></div><div class="track-detail-row"><strong>To</strong><span>Garki, Abuja</span></div><div class="track-detail-row"><strong>Est. Arrival</strong><span>Today, 4:30 PM</span></div></div></div></div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

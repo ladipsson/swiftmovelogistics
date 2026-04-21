@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book a Delivery — SwiftMove Logistics</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .booking-layout { display: grid; grid-template-columns: 1fr 420px; gap: 3rem; align-items: start; }
+
+  /* Sidebar info */
+  .booking-sidebar { position: sticky; top: 90px; }
+  .info-card { background: linear-gradient(135deg, #001f5b, #0052CC); border-radius: 20px; padding: 2rem; color: white; margin-bottom: 1.5rem; }
+  .info-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 1.2rem; }
+  .perk { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 1.1rem; }
+  .perk:last-child { margin-bottom: 0; }
+  .perk-icon { width: 36px; height: 36px; background: rgba(255,107,0,0.2); border: 1px solid rgba(255,107,0,0.3); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 0.95rem; flex-shrink: 0; }
+  .perk-text strong { display: block; font-size: 0.875rem; font-family: 'Poppins', sans-serif; font-weight: 600; }
+  .perk-text span { font-size: 0.78rem; color: rgba(255,255,255,0.6); line-height: 1.5; }
+
+  .quick-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-bottom: 1.5rem; }
+  .quick-stat { background: var(--gray); border-radius: 12px; padding: 1rem; text-align: center; }
+  .quick-stat-num { font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 1.3rem; color: var(--blue); }
+  .quick-stat-label { font-size: 0.72rem; color: var(--gray-dark); margin-top: 2px; }
+
+  /* Main form */
+  .booking-form-wrap { background: white; border-radius: 20px; border: 1px solid #e5e7eb; overflow: hidden; }
+  .form-tabs { display: flex; border-bottom: 2px solid var(--gray); }
+  .form-tab { flex: 1; padding: 1.1rem; text-align: center; font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 0.875rem; color: var(--gray-dark); cursor: pointer; transition: all 0.2s; border-bottom: 3px solid transparent; margin-bottom: -2px; }
+  .form-tab.active { color: var(--blue); border-bottom-color: var(--blue); }
+  .form-tab:hover:not(.active) { color: var(--text); background: var(--gray); }
+  .form-content { padding: 2rem; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .section-divider { display: flex; align-items: center; gap: 12px; margin: 1.5rem 0 1rem; }
+  .section-divider span { font-family: 'Poppins', sans-serif; font-size: 0.8rem; font-weight: 700; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.06em; white-space: nowrap; }
+  .section-divider::before, .section-divider::after { content: ''; flex: 1; height: 1px; background: #e5e7eb; }
+
+  .price-estimate { background: linear-gradient(135deg, rgba(0,82,204,0.05), rgba(255,107,0,0.05)); border: 1px solid rgba(0,82,204,0.12); border-radius: 14px; padding: 1.3rem 1.5rem; margin-top: 1.5rem; }
+  .price-estimate h4 { font-size: 0.85rem; font-weight: 600; color: var(--text-light); margin-bottom: 0.8rem; font-family: 'Poppins', sans-serif; }
+  .price-row { display: flex; justify-content: space-between; font-size: 0.875rem; padding: 4px 0; }
+  .price-row.total { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1rem; color: var(--text); padding-top: 10px; margin-top: 6px; border-top: 1px solid #e5e7eb; }
+  .price-row span:last-child { color: var(--blue); font-weight: 600; }
+  .price-row.total span:last-child { color: var(--orange); font-size: 1.2rem; }
+
+  /* Payment methods */
+  .payment-methods { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.7rem; margin-top: 1rem; }
+  .pay-option { border: 2px solid #e5e7eb; border-radius: 10px; padding: 0.9rem; display: flex; align-items: center; gap: 10px; cursor: pointer; transition: all 0.2s; }
+  .pay-option:hover { border-color: var(--blue); background: rgba(0,82,204,0.03); }
+  .pay-option.selected { border-color: var(--blue); background: rgba(0,82,204,0.05); }
+  .pay-option input[type=radio] { accent-color: var(--blue); }
+  .pay-option label { font-size: 0.85rem; font-weight: 600; font-family: 'Poppins', sans-serif; cursor: pointer; }
+
+  /* Success state */
+  .success-state { text-align: center; padding: 3rem 1.5rem; display: none; }
+  .success-state.show { display: block; }
+  .success-icon { width: 80px; height: 80px; background: #dcfce7; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; margin: 0 auto 1.5rem; }
+  .tracking-id-box { background: var(--gray); border-radius: 12px; padding: 1.2rem; margin: 1.5rem 0; font-family: 'Poppins', sans-serif; }
+  .tracking-id-box span { display: block; font-size: 0.8rem; color: var(--gray-dark); margin-bottom: 0.3rem; }
+  .tracking-id-box strong { font-size: 1.5rem; color: var(--blue); font-weight: 900; letter-spacing: 0.05em; }
+
+  /* Track page quick */
+  .track-page { background: var(--white); }
+  .track-page-inner { max-width: 680px; margin: 0 auto; }
+  .track-full-form { background: white; border: 1px solid #e5e7eb; border-radius: 20px; padding: 2.5rem; }
+  .track-full-form h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .track-full-form p { color: var(--gray-dark); font-size: 0.875rem; margin-bottom: 1.5rem; }
+  .track-result-card { background: var(--gray); border-radius: 16px; padding: 1.5rem; margin-top: 1.5rem; display: none; }
+  .track-result-card.show { display: block; }
+  .track-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 0.5rem; }
+  .track-id-label { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 0.95rem; color: var(--text); }
+  .t-status { display: inline-flex; align-items: center; gap: 6px; padding: 5px 14px; border-radius: 50px; font-size: 0.8rem; font-weight: 600; font-family: 'Poppins', sans-serif; }
+  .t-status.transit { background: rgba(255,107,0,0.1); color: var(--orange); }
+  .t-status.delivered { background: #dcfce7; color: #15803d; }
+  .progress-bar-wrap { margin-bottom: 1.5rem; }
+  .progress-labels { display: flex; justify-content: space-between; margin-bottom: 0.5rem; }
+  .p-label { font-size: 0.72rem; font-family: 'Poppins', sans-serif; font-weight: 600; color: var(--gray-dark); }
+  .p-label.done { color: var(--blue); }
+  .p-label.active { color: var(--orange); }
+  .progress-bar { height: 6px; background: #e5e7eb; border-radius: 3px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--blue), var(--orange)); border-radius: 3px; transition: width 1s ease; }
+  .track-details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .td-item { background: white; border-radius: 10px; padding: 0.9rem; }
+  .td-label { font-size: 0.72rem; color: var(--gray-dark); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+  .td-value { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 0.9rem; color: var(--text); margin-top: 3px; }
+
+  @media (max-width: 1000px) { .booking-layout { grid-template-columns: 1fr; } .booking-sidebar { position: static; } }
+  @media (max-width: 640px) { .payment-methods { grid-template-columns: 1fr; } .track-details-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="index.html" class="logo"><div class="logo-icon"></div><span class="logo-text">Swift<span>Move</span></span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="services.html">Services</a></li>
+    <li><a href="how-it-works.html">How It Works</a></li>
+    <li><a href="coverage.html">Coverage</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="booking.html" class="nav-cta">Book a Delivery</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-content">
+    <div class="breadcrumb"><a href="index.html">Home</a> › <span>Book a Delivery</span></div>
+    <h1>Book Your Delivery <em>in Minutes</em></h1>
+    <p>Fill the form below — our team confirms within 15 minutes and a rider will pick up within the hour.</p>
+  </div>
+</div>
+
+<section style="background:var(--gray);">
+  <div class="container">
+    <div class="booking-layout">
+
+      <!-- SIDEBAR -->
+      <div class="booking-sidebar">
+        <div class="quick-stats">
+          <div class="quick-stat"><div class="quick-stat-num">15min</div><div class="quick-stat-label">Booking confirmation</div></div>
+          <div class="quick-stat"><div class="quick-stat-num">60min</div><div class="quick-stat-label">Pickup arrival</div></div>
+          <div class="quick-stat"><div class="quick-stat-num">4.8★</div><div class="quick-stat-label">Customer rating</div></div>
+          <div class="quick-stat"><div class="quick-stat-num">99%</div><div class="quick-stat-label">On-time delivery</div></div>
+        </div>
+        <div class="info-card">
+          <h3>📦 Why Book SwiftMove?</h3>
+          <div class="perk"><div class="perk-icon">⚡</div><div class="perk-text"><strong>Instant Confirmation</strong><span>WhatsApp/call confirmation within 15 minutes of booking</span></div></div>
+          <div class="perk"><div class="perk-icon">🛡️</div><div class="perk-text"><strong>Insured Delivery</strong><span>Every parcel covered automatically up to ₦2,000,000</span></div></div>
+          <div class="perk"><div class="perk-icon">📡</div><div class="perk-text"><strong>Live GPS Tracking</strong><span>Track your parcel in real-time from pickup to doorstep</span></div></div>
+          <div class="perk"><div class="perk-icon">💳</div><div class="perk-text"><strong>Flexible Payment</strong><span>Paystack, Flutterwave, bank transfer, or USSD — your choice</span></div></div>
+          <div class="perk"><div class="perk-icon">🔄</div><div class="perk-text"><strong>Free Re-delivery</strong><span>If recipient misses first attempt, we try again at no extra cost</span></div></div>
+        </div>
+        <div style="background:white; border-radius:16px; padding:1.5rem; border:1px solid #e5e7eb;">
+          <h4 style="font-size:0.9rem; font-weight:700; margin-bottom:1rem;">📞 Prefer to Call?</h4>
+          <p style="font-size:0.875rem; color:var(--gray-dark); margin-bottom:1rem;">Our booking agents are available 7AM–10PM daily to assist with phone bookings.</p>
+          <a href="tel:+2348001234567" style="display:block; text-align:center; background:var(--blue); color:white; padding:0.75rem; border-radius:10px; font-family:'Poppins',sans-serif; font-weight:700; text-decoration:none; font-size:0.9rem;">📞 0800-SWIFTMOVE</a>
+          <a href="https://wa.me/2348012345678" target="_blank" style="display:block; text-align:center; background:#25D366; color:white; padding:0.75rem; border-radius:10px; font-family:'Poppins',sans-serif; font-weight:700; text-decoration:none; font-size:0.9rem; margin-top:0.7rem;">💬 WhatsApp Us</a>
+        </div>
+      </div>
+
+      <!-- MAIN FORM -->
+      <div>
+        <div class="booking-form-wrap">
+          <div class="form-tabs">
+            <div class="form-tab active" onclick="switchTab('book', this)">📦 Book Delivery</div>
+            <div class="form-tab" onclick="switchTab('track', this)">🔍 Track Parcel</div>
+          </div>
+
+          <!-- BOOKING TAB -->
+          <div class="form-content tab-panel active" id="tab-book">
+            <div id="bookingFormArea">
+              <div class="section-divider"><span>Sender Details</span></div>
+              <div class="form-row">
+                <div class="form-group"><label>Your Full Name *</label><input type="text" placeholder="e.g. Emeka Okafor" id="senderName"></div>
+                <div class="form-group"><label>Phone Number *</label><input type="tel" placeholder="08012345678" id="senderPhone"></div>
+              </div>
+              <div class="form-group"><label>Pickup Address *</label><input type="text" placeholder="Street, Landmark, Area, City" id="pickupAddr"></div>
+              <div class="form-row">
+                <div class="form-group"><label>Pickup State *</label>
+                  <select id="pickupState" onchange="updateEstimate()">
+                    <option value="">Select state</option>
+                    <option value="Lagos">Lagos</option><option value="Abuja">Abuja (FCT)</option><option value="Port Harcourt">Port Harcourt</option><option value="Kano">Kano</option><option value="Ibadan">Ibadan</option><option value="Enugu">Enugu</option><option value="Calabar">Calabar</option><option value="Other">Other State</option>
+                  </select>
+                </div>
+                <div class="form-group"><label>Pickup Date *</label><input type="date" id="pickupDate"></div>
+              </div>
+
+              <div class="section-divider"><span>Recipient Details</span></div>
+              <div class="form-row">
+                <div class="form-group"><label>Recipient Name *</label><input type="text" placeholder="Recipient's full name"></div>
+                <div class="form-group"><label>Recipient Phone *</label><input type="tel" placeholder="08087654321"></div>
+              </div>
+              <div class="form-group"><label>Delivery Address *</label><input type="text" placeholder="Full delivery address including area and landmark"></div>
+              <div class="form-row">
+                <div class="form-group"><label>Delivery State *</label>
+                  <select id="deliveryState" onchange="updateEstimate()">
+                    <option value="">Select state</option>
+                    <option value="Lagos">Lagos</option><option value="Abuja">Abuja (FCT)</option><option value="Port Harcourt">Port Harcourt</option><option value="Kano">Kano</option><option value="Ibadan">Ibadan</option><option value="Enugu">Enugu</option><option value="Calabar">Calabar</option><option value="Other">Other State</option>
+                  </select>
+                </div>
+                <div class="form-group"><label>Delivery Speed *</label>
+                  <select id="deliverySpeed" onchange="updateEstimate()">
+                    <option value="same">Same-Day Express</option>
+                    <option value="next" selected>Next-Day Standard</option>
+                    <option value="economy">2–3 Days Economy</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="section-divider"><span>Package Details</span></div>
+              <div class="form-row">
+                <div class="form-group"><label>Package Type *</label>
+                  <select id="pkgType" onchange="updateEstimate()">
+                    <option value="doc">Documents (under 0.5kg)</option>
+                    <option value="small">Small Parcel (0.5–5kg)</option>
+                    <option value="medium">Medium Parcel (5–20kg)</option>
+                    <option value="bulk">Bulk / Cargo (20kg+)</option>
+                  </select>
+                </div>
+                <div class="form-group"><label>Declared Value (₦)</label><input type="number" placeholder="e.g. 50000" id="declaredValue"></div>
+              </div>
+              <div class="form-group">
+                <label>Special Instructions (Optional)</label>
+                <textarea placeholder="Fragile? Handle with care? Special access notes? COD amount?"></textarea>
+              </div>
+
+              <div class="section-divider"><span>Payment Method</span></div>
+              <div class="payment-methods">
+                <div class="pay-option selected" onclick="selectPay(this)"><input type="radio" name="pay" checked><label>💳 Paystack (Card)</label></div>
+                <div class="pay-option" onclick="selectPay(this)"><input type="radio" name="pay"><label>🔶 Flutterwave</label></div>
+                <div class="pay-option" onclick="selectPay(this)"><input type="radio" name="pay"><label>🏦 Bank Transfer</label></div>
+                <div class="pay-option" onclick="selectPay(this)"><input type="radio" name="pay"><label>📱 USSD / Pay on Pickup</label></div>
+              </div>
+
+              <div class="price-estimate" id="priceEstimate">
+                <h4>💡 Estimated Cost Breakdown</h4>
+                <div class="price-row"><span>Base delivery fee</span><span id="estBase">₦1,500</span></div>
+                <div class="price-row"><span>Distance surcharge</span><span id="estDistance">₦0</span></div>
+                <div class="price-row"><span>Weight surcharge</span><span id="estWeight">₦0</span></div>
+                <div class="price-row"><span>Insurance (auto-included)</span><span>₦0</span></div>
+                <div class="price-row total"><span>Estimated Total</span><span id="estTotal">₦1,500</span></div>
+              </div>
+
+              <button class="form-submit" style="margin-top:1.5rem;" onclick="submitBooking()">🚀 Confirm Booking Request</button>
+              <p style="text-align:center; font-size:0.75rem; color:var(--gray-dark); margin-top:0.8rem;">By booking you agree to our <a href="#" style="color:var(--blue);">Terms of Service</a> and <a href="#" style="color:var(--blue);">Privacy Policy</a>.</p>
+            </div>
+
+            <!-- SUCCESS STATE -->
+            <div class="success-state" id="successState">
+              <div class="success-icon">✅</div>
+              <h3 style="font-size:1.4rem; font-weight:800; color:var(--text); margin-bottom:0.5rem;">Booking Confirmed!</h3>
+              <p style="color:var(--gray-dark); font-size:0.9rem;">Your delivery request has been received. Our team will call or WhatsApp you within 15 minutes.</p>
+              <div class="tracking-id-box">
+                <span>Your Tracking ID</span>
+                <strong id="generatedTrackId">SW-2025-0000</strong>
+              </div>
+              <p style="font-size:0.875rem; color:var(--gray-dark);">Save this ID to track your parcel. SMS confirmation sent to your number.</p>
+              <div style="display:flex; gap:1rem; justify-content:center; margin-top:1.5rem; flex-wrap:wrap;">
+                <button onclick="resetBooking()" class="btn-secondary" style="padding:0.75rem 1.5rem;">Book Another</button>
+                <button onclick="switchTab('track', document.querySelectorAll('.form-tab')[1]); document.getElementById('trackInput').value = document.getElementById('generatedTrackId').textContent; trackParcel();" class="btn-primary" style="padding:0.75rem 1.5rem;">Track My Parcel</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TRACK TAB -->
+          <div class="form-content tab-panel" id="tab-track">
+            <div class="track-full-form" style="border:none; padding:0; border-radius:0;">
+              <h3>📡 Track Your Delivery</h3>
+              <p>Enter your SwiftMove tracking ID (format: SW-YYYY-XXXX) to get live delivery status.</p>
+              <div class="form-group">
+                <label>Tracking ID *</label>
+                <div style="display:flex; gap:8px;">
+                  <input type="text" id="trackInput" placeholder="e.g. SW-2025-8834" style="border-radius:10px; flex:1; padding:0.75rem 1rem; border:1.5px solid #e5e7eb; font-family:'Open Sans',sans-serif; outline:none;">
+                  <button onclick="trackParcel()" style="background:var(--blue); color:white; border:none; padding:0 1.4rem; border-radius:10px; font-family:'Poppins',sans-serif; font-weight:700; cursor:pointer; white-space:nowrap; transition:background 0.2s;" onmouseover="this.style.background='var(--blue-dark)'" onmouseout="this.style.background='var(--blue)'">Track</button>
+                </div>
+              </div>
+
+              <div class="track-result-card" id="trackResultCard">
+                <div class="track-header">
+                  <div class="track-id-label" id="trackResultId">SW-2025-8834</div>
+                  <div class="t-status transit">🚚 In Transit</div>
+                </div>
+                <div class="progress-bar-wrap">
+                  <div class="progress-labels">
+                    <span class="p-label done">Booked</span>
+                    <span class="p-label done">Picked Up</span>
+                    <span class="p-label active">In Transit</span>
+                    <span class="p-label">Out for Delivery</span>
+                    <span class="p-label">Delivered</span>
+                  </div>
+                  <div class="progress-bar"><div class="progress-fill" style="width:60%;"></div></div>
+                </div>
+                <div class="track-details-grid">
+                  <div class="td-item"><div class="td-label">From</div><div class="td-value">Ikeja, Lagos</div></div>
+                  <div class="td-item"><div class="td-label">To</div><div class="td-value">Garki, Abuja</div></div>
+                  <div class="td-item"><div class="td-label">Est. Arrival</div><div class="td-value" style="color:var(--orange);">Today, 4:30 PM</div></div>
+                  <div class="td-item"><div class="td-label">Last Update</div><div class="td-value">12:45 PM — Ogun Hub</div></div>
+                  <div class="td-item"><div class="td-label">Rider</div><div class="td-value">Tunde A. — 0812***5678</div></div>
+                  <div class="td-item"><div class="td-label">Package</div><div class="td-value">Small Parcel (3.2kg)</div></div>
+                </div>
+              </div>
+
+              <p style="font-size:0.8rem; color:var(--gray-dark); margin-top:1.5rem; text-align:center;">Don't have a tracking ID? <a href="tel:+2348001234567" style="color:var(--blue); font-weight:600;">Call us on 0800-SWIFTMOVE</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-banner">
+  <h2>Questions Before Booking? 💬</h2>
+  <p>Our logistics advisors are available 7AM–10PM to help you choose the right delivery option.</p>
+  <div class="cta-banner-btns">
+    <a href="tel:+2348001234567" class="btn-white">📞 Call Us Now</a>
+    <a href="pricing.html" class="btn-outline-white">View Pricing</a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><a href="index.html" class="logo"><div class="logo-icon"></div><span class="logo-text">Swift<span>Move</span></span></a><p class="footer-tagline">Delivering Speed, Safety, and Trust across Nigeria.</p><div class="footer-socials"><a href="#" class="social-btn">in</a><a href="#" class="social-btn">𝕏</a><a href="#" class="social-btn">f</a><a href="#" class="social-btn">▶</a><a href="#" class="social-btn">📷</a></div></div>
+    <div><h4>Services</h4><ul><li><a href="services.html">Same-Day Delivery</a></li><li><a href="services.html">eCommerce Fulfillment</a></li><li><a href="services.html">Last-Mile Delivery</a></li><li><a href="services.html">Corporate Logistics</a></li><li><a href="services.html">Warehousing</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="#">About SwiftMove</a></li><li><a href="#">Careers</a></li><li><a href="how-it-works.html">How It Works</a></li><li><a href="coverage.html">Coverage Map</a></li><li><a href="#">Blog</a></li></ul></div>
+    <div><h4>Contact</h4><div class="footer-contact"><div class="contact-item"><span>📞</span><span>0800-SWIFTMOVE</span></div><div class="contact-item"><span>📧</span><span>hello@swiftmovelogistics.ng</span></div><div class="contact-item"><span>💬</span><span>WhatsApp: +234 801 234 5678</span></div><div class="contact-item"><span>📍</span><span>7 Logistics Way, Ikeja, Lagos</span></div></div></div>
+  </div>
+  <div class="footer-bottom"><span>© 2025 SwiftMove Logistics Ltd. All rights reserved.</span><span>Privacy Policy · Terms of Service</span></div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+  // Set min date for pickup
+  document.getElementById('pickupDate').min = new Date().toISOString().split('T')[0];
+
+  function switchTab(name, el) {
+    document.querySelectorAll('.form-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('tab-' + name).classList.add('active');
+  }
+
+  function selectPay(el) {
+    document.querySelectorAll('.pay-option').forEach(p => p.classList.remove('selected'));
+    el.classList.add('selected');
+    el.querySelector('input[type=radio]').checked = true;
+  }
+
+  function updateEstimate() {
+    const pickup = document.getElementById('pickupState').value;
+    const delivery = document.getElementById('deliveryState').value;
+    const speed = document.getElementById('deliverySpeed').value;
+    const pkg = document.getElementById('pkgType').value;
+    let base = 1500, dist = 0, weight = 0;
+    if (pickup !== delivery && pickup && delivery) {
+      dist = pickup === 'Lagos' && delivery === 'Abuja' ? 2000 : pickup === 'Lagos' && delivery === 'Kano' ? 3500 : 1500;
+    }
+    if (speed === 'same') base = 1800;
+    else if (speed === 'economy') base = 1000;
+    if (pkg === 'medium') weight = 600;
+    else if (pkg === 'bulk') weight = 1500;
+    const total = base + dist + weight;
+    document.getElementById('estBase').textContent = '₦' + base.toLocaleString();
+    document.getElementById('estDistance').textContent = '₦' + dist.toLocaleString();
+    document.getElementById('estWeight').textContent = '₦' + weight.toLocaleString();
+    document.getElementById('estTotal').textContent = '₦' + total.toLocaleString();
+  }
+
+  function submitBooking() {
+    const name = document.getElementById('senderName').value.trim();
+    const phone = document.getElementById('senderPhone').value.trim();
+    const pickup = document.getElementById('pickupAddr').value.trim();
+    if (!name || !phone || !pickup) { alert('Please fill in all required fields (*)'); return; }
+    const id = 'SW-2025-' + Math.floor(1000 + Math.random() * 9000);
+    document.getElementById('generatedTrackId').textContent = id;
+    document.getElementById('bookingFormArea').style.display = 'none';
+    document.getElementById('successState').classList.add('show');
+  }
+
+  function resetBooking() {
+    document.getElementById('bookingFormArea').style.display = 'block';
+    document.getElementById('successState').classList.remove('show');
+    document.getElementById('senderName').value = '';
+    document.getElementById('senderPhone').value = '';
+    document.getElementById('pickupAddr').value = '';
+  }
+
+  function trackParcel() {
+    const val = document.getElementById('trackInput').value.trim();
+    if (!val) { alert('Please enter a tracking ID'); return; }
+    document.getElementById('trackResultId').textContent = val;
+    const card = document.getElementById('trackResultCard');
+    card.style.display = 'none';
+    setTimeout(() => { card.classList.add('show'); card.style.display = 'block'; }, 300);
+  }
+</script>
+</body>
+</html>

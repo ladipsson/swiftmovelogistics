@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services — SwiftMove Logistics</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+  .service-full-card { border: 1px solid #e5e7eb; border-radius: 20px; overflow: hidden; transition: all 0.3s; background: var(--white); }
+  .service-full-card:hover { box-shadow: 0 16px 50px rgba(0,82,204,0.13); transform: translateY(-5px); border-color: transparent; }
+  .service-card-top { padding: 2.5rem 2rem 1.5rem; }
+  .service-icon-lg { width: 68px; height: 68px; border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 2rem; margin-bottom: 1.4rem; }
+  .icon-blue { background: linear-gradient(135deg, var(--blue), var(--blue-light)); }
+  .icon-orange { background: linear-gradient(135deg, var(--orange), var(--orange-light)); }
+  .service-full-card h3 { font-size: 1.2rem; font-weight: 700; color: var(--text); margin-bottom: 0.7rem; }
+  .service-full-card p { color: var(--gray-dark); font-size: 0.9rem; line-height: 1.7; margin-bottom: 1.2rem; }
+  .service-features { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.5rem; }
+  .service-features li { display: flex; align-items: center; gap: 8px; font-size: 0.875rem; color: var(--text-light); }
+  .service-features li::before { content: '✓'; color: #22c55e; font-weight: 700; flex-shrink: 0; }
+  .service-card-bottom { background: var(--gray); padding: 1.2rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+  .service-tag { display: inline-block; background: white; color: var(--blue); padding: 4px 12px; border-radius: 50px; font-size: 0.75rem; font-weight: 600; font-family: 'Poppins', sans-serif; border: 1px solid rgba(0,82,204,0.15); }
+  .service-link { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 0.875rem; color: var(--orange); text-decoration: none; display: flex; align-items: center; gap: 4px; }
+  .service-link:hover { gap: 8px; }
+
+  /* Industries */
+  .industries { background: var(--gray); }
+  .industries-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.2rem; }
+  .industry-item { background: white; border-radius: 14px; padding: 1.5rem; text-align: center; border: 1px solid #e5e7eb; transition: all 0.2s; }
+  .industry-item:hover { border-color: var(--blue); box-shadow: 0 6px 25px rgba(0,82,204,0.1); transform: translateY(-3px); }
+  .industry-emoji { font-size: 2.2rem; display: block; margin-bottom: 0.7rem; }
+  .industry-item h4 { font-size: 0.875rem; font-weight: 700; color: var(--text); }
+  .industry-item p { font-size: 0.75rem; color: var(--gray-dark); margin-top: 0.3rem; }
+
+  /* SLA */
+  .sla { background: linear-gradient(135deg, #001f5b, #0052CC); padding: 5rem 5%; }
+  .sla-inner { max-width: 1200px; margin: 0 auto; text-align: center; }
+  .sla-inner .section-title { color: white; }
+  .sla-inner .section-label { color: #ffaa66; }
+  .sla-inner .section-label::before { background: #ffaa66; }
+  .sla-inner .section-sub { color: rgba(255,255,255,0.65); margin: 1rem auto 3rem; }
+  .sla-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-bottom: 3rem; }
+  .sla-card { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 16px; padding: 2rem; text-align: center; backdrop-filter: blur(10px); }
+  .sla-num { font-family: 'Poppins', sans-serif; font-weight: 900; font-size: 2.5rem; color: var(--orange); }
+  .sla-label { color: rgba(255,255,255,0.8); font-size: 0.9rem; margin-top: 0.3rem; font-family: 'Poppins', sans-serif; font-weight: 600; }
+  .sla-sub { color: rgba(255,255,255,0.45); font-size: 0.78rem; margin-top: 0.3rem; }
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="index.html" class="logo"><div class="logo-icon"></div><span class="logo-text">Swift<span>Move</span></span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="services.html">Services</a></li>
+    <li><a href="how-it-works.html">How It Works</a></li>
+    <li><a href="coverage.html">Coverage</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="booking.html" class="nav-cta">Book a Delivery</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-content">
+    <div class="breadcrumb"><a href="index.html">Home</a> › <span>Services</span></div>
+    <h1>Logistics Solutions <em>Built for Nigeria</em></h1>
+    <p>From individual parcels to enterprise-scale fulfillment — every service is designed around speed, safety, and reliability across all 36 states.</p>
+  </div>
+</div>
+
+<!-- CORE SERVICES -->
+<section style="background:var(--white);">
+  <div class="container">
+    <div class="section-header centered fade-in">
+      <div class="section-label">Core Services</div>
+      <h2 class="section-title">What We <em>Deliver</em></h2>
+      <p class="section-sub">Six specialized delivery solutions tailored to every type of sender and business across Nigeria.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-full-card fade-in">
+        <div class="service-card-top">
+          <div class="service-icon-lg icon-blue">⚡</div>
+          <h3>Same-Day Delivery</h3>
+          <p>Place your order before 12PM and your package arrives the same evening. Available in Lagos, Abuja, Port Harcourt, Kano, and Ibadan.</p>
+          <ul class="service-features">
+            <li>Order before 12PM, delivered by 6PM</li>
+            <li>Live GPS tracking with SMS updates</li>
+            <li>Proof of delivery (photo + signature)</li>
+            <li>₦500,000 automatic insurance cover</li>
+          </ul>
+        </div>
+        <div class="service-card-bottom"><span class="service-tag">Lagos • Abuja • PH • Kano</span><a href="booking.html" class="service-link">Book Now →</a></div>
+      </div>
+      <div class="service-full-card fade-in">
+        <div class="service-card-top">
+          <div class="service-icon-lg icon-orange">🛒</div>
+          <h3>eCommerce Fulfillment</h3>
+          <p>Complete fulfillment infrastructure for online retailers. We store, pick, pack, and ship — so you can focus on sales, not logistics.</p>
+          <ul class="service-features">
+            <li>Integration with Shopify, WooCommerce, Paystack</li>
+            <li>Warehousing in Lagos, Abuja & Port Harcourt</li>
+            <li>Automated order processing & dispatch</li>
+            <li>Returns management included</li>
+          </ul>
+        </div>
+        <div class="service-card-bottom"><span class="service-tag">Shopify • WooCommerce • Custom</span><a href="booking.html" class="service-link">Get Started →</a></div>
+      </div>
+      <div class="service-full-card fade-in">
+        <div class="service-card-top">
+          <div class="service-icon-lg icon-blue">📍</div>
+          <h3>Last-Mile Delivery</h3>
+          <p>Your package reaches doorsteps in all 36 Nigerian states and the FCT. Our last-mile network covers urban and semi-rural addresses.</p>
+          <ul class="service-features">
+            <li>Nationwide coverage — all 36 states + FCT</li>
+            <li>500+ active delivery zones</li>
+            <li>Recipient notification before arrival</li>
+            <li>Re-delivery attempt at no extra cost</li>
+          </ul>
+        </div>
+        <div class="service-card-bottom"><span class="service-tag">Nationwide</span><a href="booking.html" class="service-link">Book Now →</a></div>
+      </div>
+      <div class="service-full-card fade-in">
+        <div class="service-card-top">
+          <div class="service-icon-lg icon-orange">🏢</div>
+          <h3>Corporate Logistics</h3>
+          <p>A premium logistics partnership for companies that need consistent, volume-based delivery with full reporting and dedicated support.</p>
+          <ul class="service-features">
+            <li>Dedicated account manager assigned</li>
+            <li>Custom SLA and delivery guarantees</li>
+            <li>Monthly invoicing & bulk discounts</li>
+            <li>Dashboard for delivery analytics</li>
+          </ul>
+        </div>
+        <div class="service-card-bottom"><span class="service-tag">Enterprise SLA</span><a href="booking.html" class="service-link">Contact Sales →</a></div>
+      </div>
+      <div class="service-full-card fade-in">
+        <div class="service-card-top">
+          <div class="service-icon-lg icon-blue">🏪</div>
+          <h3>SME Express</h3>
+          <p>Affordable, no-contract delivery for Instagram shops, WhatsApp vendors, and small businesses processing 1–50 orders per month.</p>
+          <ul class="service-features">
+            <li>Pay-as-you-go, no monthly fee</li>
+            <li>Scheduled bulk pickup available</li>
+            <li>WhatsApp order management</li>
+            <li>Cash-on-delivery collection option</li>
+          </ul>
+        </div>
+        <div class="service-card-bottom"><span class="service-tag">Pay-as-you-go</span><a href="booking.html" class="service-link">Book Now →</a></div>
+      </div>
+      <div class="service-full-card fade-in">
+        <div class="service-card-top">
+          <div class="service-icon-lg icon-orange">📦</div>
+          <h3>Warehousing & Storage</h3>
+          <p>Secure, monitored storage facilities in three cities. Ideal for online retailers looking to pre-position inventory closer to their customers.</p>
+          <ul class="service-features">
+            <li>Lagos, Abuja & Port Harcourt hubs</li>
+            <li>24/7 CCTV + biometric access control</li>
+            <li>Temperature-controlled zones available</li>
+            <li>Flexible monthly storage billing</li>
+          </ul>
+        </div>
+        <div class="service-card-bottom"><span class="service-tag">3 Hub Locations</span><a href="booking.html" class="service-link">Enquire Now →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLA METRICS -->
+<div class="sla">
+  <div class="sla-inner">
+    <div class="section-label" style="justify-content:center;">Service Standards</div>
+    <h2 class="section-title" style="color:white;">Our <em style="color:var(--orange);">Service Level</em> Commitments</h2>
+    <p class="section-sub">Numbers we stand behind — measured, reported, and guaranteed in every contract.</p>
+    <div class="sla-grid">
+      <div class="sla-card fade-in"><div class="sla-num">99%</div><div class="sla-label">On-Time Delivery Rate</div><div class="sla-sub">Same-day & next-day combined</div></div>
+      <div class="sla-card fade-in"><div class="sla-num">60min</div><div class="sla-label">Pickup Response Time</div><div class="sla-sub">Business & Enterprise plans</div></div>
+      <div class="sla-card fade-in"><div class="sla-num">24/7</div><div class="sla-label">Support Availability</div><div class="sla-sub">WhatsApp, Phone & Live Chat</div></div>
+      <div class="sla-card fade-in"><div class="sla-num">₦2M</div><div class="sla-label">Max Insurance Cover</div><div class="sla-sub">Per parcel, all plans</div></div>
+    </div>
+    <a href="booking.html" class="btn-primary">Get Started Today</a>
+  </div>
+</div>
+
+<!-- INDUSTRIES -->
+<section class="industries">
+  <div class="container">
+    <div class="section-header centered fade-in">
+      <div class="section-label">Industries We Serve</div>
+      <h2 class="section-title">We Deliver for <em>Every</em> Sector</h2>
+    </div>
+    <div class="industries-grid">
+      <div class="industry-item fade-in"><span class="industry-emoji">👗</span><h4>Fashion & Apparel</h4><p>Lagos designers to nationwide buyers</p></div>
+      <div class="industry-item fade-in"><span class="industry-emoji">💊</span><h4>Pharmaceuticals</h4><p>Temperature-sensitive med delivery</p></div>
+      <div class="industry-item fade-in"><span class="industry-emoji">🥦</span><h4>Fresh Food & Groceries</h4><p>Cold-chain and same-day delivery</p></div>
+      <div class="industry-item fade-in"><span class="industry-emoji">📱</span><h4>Electronics & Gadgets</h4><p>Insured, secure handling always</p></div>
+      <div class="industry-item fade-in"><span class="industry-emoji">🏠</span><h4>Home & Furniture</h4><p>Large item pickup & delivery</p></div>
+      <div class="industry-item fade-in"><span class="industry-emoji">📚</span><h4>Books & Education</h4><p>Schools & publishers covered</p></div>
+      <div class="industry-item fade-in"><span class="industry-emoji">💍</span><h4>Jewelry & Luxury</h4><p>Discreet, insured high-value delivery</p></div>
+      <div class="industry-item fade-in"><span class="industry-emoji">🏋️</span><h4>Sports & Fitness</h4><p>Bulky equipment nationwide</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-banner">
+  <h2>Ready to Ship with SwiftMove? 🚀</h2>
+  <p>Book your first delivery today and experience Nigeria's most trusted logistics network.</p>
+  <div class="cta-banner-btns">
+    <a href="booking.html" class="btn-white">Book a Delivery</a>
+    <a href="pricing.html" class="btn-outline-white">View Pricing</a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><a href="index.html" class="logo"><div class="logo-icon"></div><span class="logo-text">Swift<span>Move</span></span></a><p class="footer-tagline">Delivering Speed, Safety, and Trust across Nigeria.</p><div class="footer-socials"><a href="#" class="social-btn">in</a><a href="#" class="social-btn">𝕏</a><a href="#" class="social-btn">f</a><a href="#" class="social-btn">▶</a><a href="#" class="social-btn">📷</a></div></div>
+    <div><h4>Services</h4><ul><li><a href="services.html">Same-Day Delivery</a></li><li><a href="services.html">eCommerce Fulfillment</a></li><li><a href="services.html">Last-Mile Delivery</a></li><li><a href="services.html">Corporate Logistics</a></li><li><a href="services.html">Warehousing</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="#">About SwiftMove</a></li><li><a href="#">Careers</a></li><li><a href="how-it-works.html">How It Works</a></li><li><a href="coverage.html">Coverage Map</a></li><li><a href="#">Blog</a></li></ul></div>
+    <div><h4>Contact</h4><div class="footer-contact"><div class="contact-item"><span>📞</span><span>0800-SWIFTMOVE</span></div><div class="contact-item"><span>📧</span><span>hello@swiftmovelogistics.ng</span></div><div class="contact-item"><span>💬</span><span>WhatsApp: +234 801 234 5678</span></div><div class="contact-item"><span>📍</span><span>7 Logistics Way, Ikeja, Lagos</span></div></div></div>
+  </div>
+  <div class="footer-bottom"><span>© 2025 SwiftMove Logistics Ltd. All rights reserved.</span><span>Privacy Policy · Terms of Service</span></div>
+</footer>
+
+<div class="modal-overlay" id="trackModal"><div class="modal"><button class="modal-close" onclick="closeTrackModal()">✕</button><h3>📡 Parcel Tracking</h3><p>Live status for: <strong id="modalTrackId">SW-2025-8834</strong></p><div class="track-result-details"><div class="track-status-badge">● In Transit — On Schedule</div><div class="track-detail-row"><strong>From</strong><span>Ikeja, Lagos</span></div><div class="track-detail-row"><strong>To</strong><span>Garki, Abuja</span></div><div class="track-detail-row"><strong>Est. Arrival</strong><span>Today, 4:30 PM</span></div></div></div></div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

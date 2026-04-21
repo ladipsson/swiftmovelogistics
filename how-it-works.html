@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How It Works — SwiftMove Logistics</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  /* Process timeline */
+  .process { background: var(--white); }
+  .timeline { display: flex; flex-direction: column; gap: 0; max-width: 800px; margin: 0 auto; }
+  .timeline-item { display: grid; grid-template-columns: 80px 1fr; gap: 2rem; position: relative; padding-bottom: 3rem; }
+  .timeline-item:not(:last-child)::before { content: ''; position: absolute; left: 39px; top: 80px; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--blue), rgba(0,82,204,0.1)); }
+  .timeline-left { display: flex; flex-direction: column; align-items: center; }
+  .timeline-num { width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, var(--blue), var(--blue-light)); display: flex; align-items: center; justify-content: center; font-family: 'Poppins', sans-serif; font-weight: 900; font-size: 1.6rem; color: white; box-shadow: 0 8px 25px rgba(0,82,204,0.3); flex-shrink: 0; }
+  .timeline-item:nth-child(even) .timeline-num { background: linear-gradient(135deg, var(--orange), var(--orange-light)); box-shadow: 0 8px 25px rgba(255,107,0,0.3); }
+  .timeline-content { padding-top: 16px; }
+  .timeline-content h3 { font-size: 1.3rem; font-weight: 700; color: var(--text); margin-bottom: 0.6rem; }
+  .timeline-content p { color: var(--gray-dark); font-size: 0.95rem; line-height: 1.7; margin-bottom: 1rem; }
+  .detail-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .chip { background: var(--gray); color: var(--text-light); padding: 5px 14px; border-radius: 50px; font-size: 0.78rem; font-weight: 600; font-family: 'Poppins', sans-serif; }
+  .chip.blue { background: rgba(0,82,204,0.08); color: var(--blue); }
+  .chip.orange { background: rgba(255,107,0,0.1); color: var(--orange); }
+  .chip.green { background: rgba(34,197,94,0.1); color: #15803d; }
+
+  /* Tech section */
+  .tech { background: var(--gray); }
+  .tech-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .tech-features { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2rem; }
+  .tech-item { display: flex; gap: 16px; align-items: flex-start; }
+  .tech-icon { width: 48px; height: 48px; background: white; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; box-shadow: 0 4px 15px rgba(0,82,204,0.1); flex-shrink: 0; }
+  .tech-text h4 { font-size: 0.95rem; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .tech-text p { font-size: 0.85rem; color: var(--gray-dark); line-height: 1.6; }
+  .tech-visual { background: linear-gradient(135deg, var(--blue), var(--blue-light)); border-radius: 20px; min-height: 420px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+  .tech-visual::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E"); }
+  .tech-visual-content { text-align: center; color: white; padding: 2rem; position: relative; z-index: 1; }
+  .big-icon { font-size: 5rem; display: block; margin-bottom: 1rem; }
+  .tech-badges { display: flex; gap: 1rem; justify-content: center; margin-top: 2rem; flex-wrap: wrap; }
+  .tech-badge { background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.2); border-radius: 12px; padding: 12px 18px; text-align: center; }
+  .tech-badge strong { display: block; font-family: 'Poppins', sans-serif; font-size: 1.3rem; color: var(--orange); font-weight: 800; }
+  .tech-badge span { font-size: 0.72rem; opacity: 0.7; }
+
+  /* FAQ */
+  .faq { background: var(--white); }
+  .faq-list { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 1rem; }
+  .faq-item { border: 1px solid #e5e7eb; border-radius: 14px; overflow: hidden; }
+  .faq-question { padding: 1.3rem 1.5rem; display: flex; justify-content: space-between; align-items: center; cursor: pointer; background: white; transition: background 0.2s; }
+  .faq-question:hover { background: var(--gray); }
+  .faq-question h4 { font-size: 0.95rem; font-weight: 700; color: var(--text); }
+  .faq-toggle { font-size: 1.4rem; color: var(--blue); font-weight: 300; transition: transform 0.3s; flex-shrink: 0; }
+  .faq-item.open .faq-toggle { transform: rotate(45deg); }
+  .faq-answer { padding: 0 1.5rem; max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s; }
+  .faq-item.open .faq-answer { max-height: 200px; padding: 0 1.5rem 1.3rem; }
+  .faq-answer p { color: var(--gray-dark); font-size: 0.9rem; line-height: 1.7; }
+
+  @media (max-width: 900px) { .tech-grid { grid-template-columns: 1fr; gap: 2.5rem; } .timeline-item { grid-template-columns: 60px 1fr; gap: 1.2rem; } .timeline-num { width: 60px; height: 60px; font-size: 1.2rem; } .timeline-item:not(:last-child)::before { left: 29px; } }
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="index.html" class="logo"><div class="logo-icon"></div><span class="logo-text">Swift<span>Move</span></span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="services.html">Services</a></li>
+    <li><a href="how-it-works.html">How It Works</a></li>
+    <li><a href="coverage.html">Coverage</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="booking.html" class="nav-cta">Book a Delivery</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-content">
+    <div class="breadcrumb"><a href="index.html">Home</a> › <span>How It Works</span></div>
+    <h1>Simple, Fast, <em>Transparent</em></h1>
+    <p>From booking to doorstep delivery — here's exactly how SwiftMove works so you always know what to expect.</p>
+  </div>
+</div>
+
+<!-- PROCESS TIMELINE -->
+<section class="process">
+  <div class="container">
+    <div class="section-header centered fade-in">
+      <div class="section-label">The Process</div>
+      <h2 class="section-title">Your Delivery in <em>4 Simple Steps</em></h2>
+      <p class="section-sub">We've engineered every step to be fast, trackable, and stress-free for both senders and recipients.</p>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item fade-in">
+        <div class="timeline-left"><div class="timeline-num">1</div></div>
+        <div class="timeline-content">
+          <h3>📝 Place Your Booking</h3>
+          <p>Fill out our quick online booking form in under 2 minutes. Provide your pickup address, delivery address, package type, and preferred delivery speed. You can also book via WhatsApp or call our hotline for phone-assisted booking.</p>
+          <div class="detail-chips">
+            <span class="chip blue">Online form (2 min)</span>
+            <span class="chip blue">WhatsApp booking</span>
+            <span class="chip blue">Phone hotline</span>
+            <span class="chip green">Booking confirmed in 15 min</span>
+          </div>
+        </div>
+      </div>
+      <div class="timeline-item fade-in">
+        <div class="timeline-left"><div class="timeline-num">2</div></div>
+        <div class="timeline-content">
+          <h3>🏍️ Pickup at Your Door</h3>
+          <p>A verified SwiftMove rider arrives at your address within the confirmed window — 60 minutes for Business/Enterprise plans, or scheduled for Basic. Your package is inspected, weighed, sealed, and a digital receipt is issued on the spot.</p>
+          <div class="detail-chips">
+            <span class="chip orange">60-min arrival (Business)</span>
+            <span class="chip orange">Rider ID verification</span>
+            <span class="chip orange">Digital receipt issued</span>
+            <span class="chip green">Package insured from pickup</span>
+          </div>
+        </div>
+      </div>
+      <div class="timeline-item fade-in">
+        <div class="timeline-left"><div class="timeline-num">3</div></div>
+        <div class="timeline-content">
+          <h3>📡 Track in Real-Time</h3>
+          <p>Once in transit, both sender and recipient receive a tracking link and automatic SMS updates at every major milestone — hub arrival, city entry, out for delivery. Our GPS tracking is updated every 3 minutes.</p>
+          <div class="detail-chips">
+            <span class="chip blue">Live GPS tracking</span>
+            <span class="chip blue">SMS & WhatsApp updates</span>
+            <span class="chip blue">Updated every 3 minutes</span>
+            <span class="chip green">Sender & recipient notified</span>
+          </div>
+        </div>
+      </div>
+      <div class="timeline-item fade-in">
+        <div class="timeline-left"><div class="timeline-num">4</div></div>
+        <div class="timeline-content">
+          <h3>✅ Delivered & Confirmed</h3>
+          <p>Upon arrival, the rider collects a digital signature and takes a proof-of-delivery photo. Both sender and recipient receive a delivery confirmation with timestamp. For COD orders, cash is collected and remitted within 24 hours.</p>
+          <div class="detail-chips">
+            <span class="chip orange">Digital signature collected</span>
+            <span class="chip orange">Delivery photo taken</span>
+            <span class="chip orange">Confirmation SMS sent</span>
+            <span class="chip green">COD remitted in 24hrs</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECHNOLOGY -->
+<section class="tech">
+  <div class="container">
+    <div class="tech-grid">
+      <div class="fade-in">
+        <div class="section-label">Technology</div>
+        <h2 class="section-title">Powered by <em>Smart</em> Logistics Tech</h2>
+        <p class="section-sub">Our proprietary dispatch and tracking platform is built for Nigerian infrastructure — low-bandwidth friendly and USSD accessible.</p>
+        <div class="tech-features">
+          <div class="tech-item"><div class="tech-icon">🗺️</div><div class="tech-text"><h4>Smart Route Optimization</h4><p>AI-powered routing reduces delivery time by 30% by analyzing real-time Lagos and inter-city traffic patterns.</p></div></div>
+          <div class="tech-item"><div class="tech-icon">📲</div><div class="tech-text"><h4>WhatsApp & USSD Tracking</h4><p>Track your parcel even without internet — dial *347*SWIFT# or send your tracking ID on WhatsApp.</p></div></div>
+          <div class="tech-item"><div class="tech-icon">🔗</div><div class="tech-text"><h4>API & Store Integration</h4><p>Plug SwiftMove directly into your Shopify, WooCommerce, or custom store via our REST API for automated dispatch.</p></div></div>
+          <div class="tech-item"><div class="tech-icon">📊</div><div class="tech-text"><h4>Business Dashboard</h4><p>Real-time analytics, delivery history, cost reports, and team access for business and enterprise accounts.</p></div></div>
+        </div>
+      </div>
+      <div class="tech-visual fade-in">
+        <div class="tech-visual-content">
+          <span class="big-icon">⚙️</span>
+          <h3 style="font-size:1.5rem; font-weight:800;">Tech-Driven Logistics</h3>
+          <p style="opacity:0.7; margin-top:0.5rem; font-size:0.9rem;">Smarter dispatch. Faster delivery.</p>
+          <div class="tech-badges">
+            <div class="tech-badge"><strong>3min</strong><span>GPS refresh rate</span></div>
+            <div class="tech-badge"><strong>99.9%</strong><span>Platform uptime</span></div>
+            <div class="tech-badge"><strong>API</strong><span>REST integration</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="container">
+    <div class="section-header centered fade-in">
+      <div class="section-label">FAQ</div>
+      <h2 class="section-title">Frequently Asked <em>Questions</em></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item fade-in">
+        <div class="faq-question" onclick="toggleFaq(this)"><h4>How do I get a tracking number?</h4><span class="faq-toggle">+</span></div>
+        <div class="faq-answer"><p>Your tracking number (format: SW-YYYY-XXXX) is automatically generated when you complete your booking and sent to you via SMS and email. You can track instantly on our website or via WhatsApp.</p></div>
+      </div>
+      <div class="faq-item fade-in">
+        <div class="faq-question" onclick="toggleFaq(this)"><h4>What's the latest I can book for same-day delivery?</h4><span class="faq-toggle">+</span></div>
+        <div class="faq-answer"><p>Same-day delivery bookings must be placed before 12:00 PM (noon) on working days. Bookings placed after 12PM are automatically scheduled for the next day unless you opt for our Express Evening service (available in Lagos only, extra charges apply).</p></div>
+      </div>
+      <div class="faq-item fade-in">
+        <div class="faq-question" onclick="toggleFaq(this)"><h4>What happens if my package is damaged or lost?</h4><span class="faq-toggle">+</span></div>
+        <div class="faq-answer"><p>Every package is automatically insured from the moment of pickup. File a claim via our website or WhatsApp within 48 hours of the delivery date. Claims are reviewed and resolved within 5 working days. Maximum cover is ₦2,000,000 per parcel on Enterprise plans.</p></div>
+      </div>
+      <div class="faq-item fade-in">
+        <div class="faq-question" onclick="toggleFaq(this)"><h4>Can I reschedule or cancel a booking?</h4><span class="faq-toggle">+</span></div>
+        <div class="faq-answer"><p>Yes. You can reschedule or cancel up to 30 minutes before the confirmed pickup time at no charge. Cancellations after pickup has commenced may attract a ₦500 cancellation fee.</p></div>
+      </div>
+      <div class="faq-item fade-in">
+        <div class="faq-question" onclick="toggleFaq(this)"><h4>Do you handle cash-on-delivery (COD)?</h4><span class="faq-toggle">+</span></div>
+        <div class="faq-answer"><p>Yes! Cash-on-delivery is available on all plans. Our riders collect payment from the recipient and remit to your registered bank account or wallet within 24 hours of successful delivery. A 1.5% COD handling fee applies.</p></div>
+      </div>
+      <div class="faq-item fade-in">
+        <div class="faq-question" onclick="toggleFaq(this)"><h4>What items are prohibited from shipping?</h4><span class="faq-toggle">+</span></div>
+        <div class="faq-answer"><p>Prohibited items include: live animals, flammable/explosive materials, narcotics, firearms and ammunition, perishables without cold-chain arrangement, and any item prohibited by Nigerian law. For fragile or high-value items, please declare at booking for special handling.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-banner">
+  <h2>Ready to Ship Your First Package? 📦</h2>
+  <p>It takes less than 2 minutes to book. Pickup within the hour.</p>
+  <div class="cta-banner-btns">
+    <a href="booking.html" class="btn-white">Book Now</a>
+    <a href="pricing.html" class="btn-outline-white">See Pricing</a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><a href="index.html" class="logo"><div class="logo-icon"></div><span class="logo-text">Swift<span>Move</span></span></a><p class="footer-tagline">Delivering Speed, Safety, and Trust across Nigeria.</p><div class="footer-socials"><a href="#" class="social-btn">in</a><a href="#" class="social-btn">𝕏</a><a href="#" class="social-btn">f</a><a href="#" class="social-btn">▶</a><a href="#" class="social-btn">📷</a></div></div>
+    <div><h4>Services</h4><ul><li><a href="services.html">Same-Day Delivery</a></li><li><a href="services.html">eCommerce Fulfillment</a></li><li><a href="services.html">Last-Mile Delivery</a></li><li><a href="services.html">Corporate Logistics</a></li><li><a href="services.html">Warehousing</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="#">About SwiftMove</a></li><li><a href="#">Careers</a></li><li><a href="how-it-works.html">How It Works</a></li><li><a href="coverage.html">Coverage Map</a></li><li><a href="#">Blog</a></li></ul></div>
+    <div><h4>Contact</h4><div class="footer-contact"><div class="contact-item"><span>📞</span><span>0800-SWIFTMOVE</span></div><div class="contact-item"><span>📧</span><span>hello@swiftmovelogistics.ng</span></div><div class="contact-item"><span>💬</span><span>WhatsApp: +234 801 234 5678</span></div><div class="contact-item"><span>📍</span><span>7 Logistics Way, Ikeja, Lagos</span></div></div></div>
+  </div>
+  <div class="footer-bottom"><span>© 2025 SwiftMove Logistics Ltd. All rights reserved.</span><span>Privacy Policy · Terms of Service</span></div>
+</footer>
+
+<div class="modal-overlay" id="trackModal"><div class="modal"><button class="modal-close" onclick="closeTrackModal()">✕</button><h3>📡 Parcel Tracking</h3><p>Live status for: <strong id="modalTrackId">SW-2025-8834</strong></p><div class="track-result-details"><div class="track-status-badge">● In Transit — On Schedule</div><div class="track-detail-row"><strong>From</strong><span>Ikeja, Lagos</span></div><div class="track-detail-row"><strong>To</strong><span>Garki, Abuja</span></div><div class="track-detail-row"><strong>Est. Arrival</strong><span>Today, 4:30 PM</span></div></div></div></div>
+
+<script src="js/main.js"></script>
+<script>
+function toggleFaq(el) {
+  const item = el.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+</script>
+</body>
+</html>

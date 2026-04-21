@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coverage — SwiftMove Logistics</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  /* Hub cities */
+  .hubs { background: var(--white); }
+  .hubs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+  .hub-card { border: 1px solid #e5e7eb; border-radius: 20px; overflow: hidden; transition: all 0.3s; }
+  .hub-card:hover { box-shadow: 0 12px 40px rgba(0,82,204,0.12); transform: translateY(-4px); }
+  .hub-header { padding: 1.8rem; background: linear-gradient(135deg, var(--blue), var(--blue-light)); color: white; }
+  .hub-card:nth-child(even) .hub-header { background: linear-gradient(135deg, #001f5b, #0052CC); }
+  .hub-city { font-family: 'Poppins', sans-serif; font-size: 1.3rem; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+  .hub-type { display: inline-block; background: var(--orange); padding: 3px 10px; border-radius: 50px; font-size: 0.7rem; font-weight: 600; margin-top: 0.4rem; }
+  .hub-body { padding: 1.5rem; }
+  .hub-detail { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid #f3f4f6; font-size: 0.875rem; color: var(--text-light); }
+  .hub-detail:last-child { border-bottom: none; }
+  .hub-detail span:first-child { font-size: 1rem; flex-shrink: 0; }
+
+  /* States grid */
+  .all-states { background: var(--gray); }
+  .states-section { margin-bottom: 3rem; }
+  .zone-title { font-family: 'Poppins', sans-serif; font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: 1rem; display: flex; align-items: center; gap: 8px; }
+  .zone-title::after { content: ''; flex: 1; height: 1px; background: #e5e7eb; }
+  .states-flex { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .state-pill { padding: 7px 16px; border-radius: 50px; font-size: 0.8rem; font-weight: 600; font-family: 'Poppins', sans-serif; border: 1px solid; transition: all 0.2s; cursor: default; }
+  .state-pill.hub { background: rgba(0,82,204,0.1); color: var(--blue); border-color: rgba(0,82,204,0.25); }
+  .state-pill.express { background: rgba(255,107,0,0.08); color: var(--orange); border-color: rgba(255,107,0,0.2); }
+  .state-pill.standard { background: white; color: var(--gray-dark); border-color: #e5e7eb; }
+  .state-pill:hover { transform: scale(1.05); box-shadow: 0 3px 12px rgba(0,0,0,0.08); }
+
+  .legend { display: flex; gap: 2rem; flex-wrap: wrap; margin-bottom: 2.5rem; padding: 1.2rem 1.5rem; background: white; border-radius: 12px; border: 1px solid #e5e7eb; }
+  .legend-item { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; font-family: 'Poppins', sans-serif; font-weight: 600; }
+  .legend-dot { width: 12px; height: 12px; border-radius: 50%; }
+
+  /* Map section */
+  .map-section { background: linear-gradient(135deg, #001f5b, #0052CC); padding: 5rem 5%; }
+  .map-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .map-inner .section-title { color: white; }
+  .map-inner .section-label { color: #ffaa66; }
+  .map-inner .section-label::before { background: #ffaa66; }
+  .map-inner .section-sub { color: rgba(255,255,255,0.65); }
+  .coverage-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 2rem; }
+  .cov-stat { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 1.2rem; }
+  .cov-stat-num { font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 1.8rem; color: var(--white); }
+  .cov-stat-num span { color: var(--orange); }
+  .cov-stat-label { color: rgba(255,255,255,0.55); font-size: 0.8rem; margin-top: 2px; }
+  .nigeria-map-wrap { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 2rem; }
+
+  @media (max-width: 900px) { .map-inner { grid-template-columns: 1fr; gap: 2.5rem; } }
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="index.html" class="logo"><div class="logo-icon"></div><span class="logo-text">Swift<span>Move</span></span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="services.html">Services</a></li>
+    <li><a href="how-it-works.html">How It Works</a></li>
+    <li><a href="coverage.html">Coverage</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="booking.html" class="nav-cta">Book a Delivery</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></div>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-content">
+    <div class="breadcrumb"><a href="index.html">Home</a> › <span>Coverage</span></div>
+    <h1>Delivering Across <em>All of Nigeria</em></h1>
+    <p>From Lagos to Maiduguri, our network covers every state with hub cities offering same-day service and the rest guaranteed next-day.</p>
+  </div>
+</div>
+
+<!-- MAP SECTION -->
+<div class="map-section">
+  <div class="map-inner">
+    <div class="fade-in">
+      <div class="section-label">Our Network</div>
+      <h2 class="section-title">Nigeria-Wide <em>Coverage</em></h2>
+      <p class="section-sub">3 mega hubs, 500+ delivery zones, 1,200+ riders. We go where your customers are.</p>
+      <div class="coverage-stats">
+        <div class="cov-stat"><div class="cov-stat-num">36<span>+</span></div><div class="cov-stat-label">States Active</div></div>
+        <div class="cov-stat"><div class="cov-stat-num">500<span>+</span></div><div class="cov-stat-label">Delivery Zones</div></div>
+        <div class="cov-stat"><div class="cov-stat-num">1,200<span>+</span></div><div class="cov-stat-label">Delivery Riders</div></div>
+        <div class="cov-stat"><div class="cov-stat-num">3</div><div class="cov-stat-label">Mega Hub Cities</div></div>
+      </div>
+    </div>
+    <div class="nigeria-map-wrap fade-in">
+      <svg viewBox="0 0 400 460" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:360px;margin:0 auto;display:block;">
+        <defs>
+          <radialGradient id="mapGrad2" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#1a6de0" stop-opacity="0.5"/>
+            <stop offset="100%" stop-color="#0052CC" stop-opacity="0.8"/>
+          </radialGradient>
+        </defs>
+        <polygon points="80,60 120,40 180,30 240,35 300,50 340,80 360,120 350,170 330,210 310,240 280,270 250,300 220,330 200,360 180,380 160,370 140,350 120,320 100,290 80,260 60,230 50,190 55,150 60,110" fill="url(#mapGrad2)" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+        <!-- Lagos Hub -->
+        <circle cx="100" cy="300" r="10" fill="#FF6B00" opacity="0.95"><animate attributeName="r" values="10;14;10" dur="2s" repeatCount="indefinite"/></circle>
+        <text x="118" y="305" fill="white" font-size="12" font-family="Poppins" font-weight="700">Lagos</text>
+        <!-- Abuja Hub -->
+        <circle cx="210" cy="148" r="8" fill="#FF6B00" opacity="0.95"><animate attributeName="r" values="8;12;8" dur="2.5s" repeatCount="indefinite"/></circle>
+        <text x="225" y="153" fill="white" font-size="12" font-family="Poppins" font-weight="700">Abuja</text>
+        <!-- PH Hub -->
+        <circle cx="200" cy="295" r="7" fill="#FF6B00" opacity="0.95"><animate attributeName="r" values="7;11;7" dur="3s" repeatCount="indefinite"/></circle>
+        <text x="215" y="300" fill="white" font-size="11" font-family="Poppins" font-weight="700">P.H.</text>
+        <!-- Express zones -->
+        <circle cx="155" cy="240" r="5" fill="#22c55e" opacity="0.9"><animate attributeName="r" values="5;8;5" dur="3s" repeatCount="indefinite"/></circle>
+        <text x="168" y="245" fill="rgba(255,255,255,0.8)" font-size="10" font-family="Poppins">Ibadan</text>
+        <circle cx="240" cy="80" r="5" fill="#22c55e" opacity="0.9"><animate attributeName="r" values="5;8;5" dur="3.2s" repeatCount="indefinite"/></circle>
+        <text x="253" y="85" fill="rgba(255,255,255,0.8)" font-size="10" font-family="Poppins">Kano</text>
+        <circle cx="185" cy="215" r="4" fill="#22c55e" opacity="0.9"/>
+        <text x="195" y="218" fill="rgba(255,255,255,0.7)" font-size="9" font-family="Poppins">Enugu</text>
+        <circle cx="165" cy="190" r="4" fill="#22c55e" opacity="0.9"/>
+        <text x="175" y="195" fill="rgba(255,255,255,0.7)" font-size="9" font-family="Poppins">Benin</text>
+        <!-- Route lines -->
+        <line x1="100" y1="300" x2="210" y2="148" stroke="rgba(255,107,0,0.35)" stroke-width="1.5" stroke-dasharray="6 4"/>
+        <line x1="100" y1="300" x2="155" y2="240" stroke="rgba(255,107,0,0.25)" stroke-width="1.2" stroke-dasharray="6 4"/>
+        <line x1="210" y1="148" x2="240" y2="80" stroke="rgba(255,107,0,0.25)" stroke-width="1.2" stroke-dasharray="6 4"/>
+        <line x1="210" y1="148" x2="200" y2="295" stroke="rgba(255,107,0,0.35)" stroke-width="1.5" stroke-dasharray="6 4"/>
+        <!-- Legend -->
+        <circle cx="30" cy="415" r="7" fill="#FF6B00"/>
+        <text x="44" y="420" fill="rgba(255,255,255,0.75)" font-size="10" font-family="Open Sans">Mega Hub (Same-Day)</text>
+        <circle cx="30" cy="438" r="5" fill="#22c55e"/>
+        <text x="44" y="443" fill="rgba(255,255,255,0.75)" font-size="10" font-family="Open Sans">Express Zone (Next-Day)</text>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- HUB CITIES -->
+<section class="hubs">
+  <div class="container">
+    <div class="section-header centered fade-in">
+      <div class="section-label">Hub Cities</div>
+      <h2 class="section-title">Our <em>3 Mega Hubs</em></h2>
+      <p class="section-sub">Our three main distribution hubs handle same-day delivery and serve as dispatch centers for nationwide routes.</p>
+    </div>
+    <div class="hubs-grid">
+      <div class="hub-card fade-in">
+        <div class="hub-header">
+          <div class="hub-city">🏙️ Lagos</div>
+          <div class="hub-type">Southwest Hub · Primary</div>
+        </div>
+        <div class="hub-body">
+          <div class="hub-detail"><span>📍</span><span>7 Logistics Way, Ikeja Industrial Estate</span></div>
+          <div class="hub-detail"><span>⚡</span><span>Same-day delivery across all LGAs</span></div>
+          <div class="hub-detail"><span>🏍️</span><span>500+ active riders</span></div>
+          <div class="hub-detail"><span>📦</span><span>Warehousing available (10,000 sqm)</span></div>
+          <div class="hub-detail"><span>🕐</span><span>Operations: 6AM – 11PM daily</span></div>
+          <div class="hub-detail"><span>📞</span><span>Lagos line: 0800-SWIFT-LOS</span></div>
+        </div>
+      </div>
+      <div class="hub-card fade-in">
+        <div class="hub-header">
+          <div class="hub-city">🏛️ Abuja (FCT)</div>
+          <div class="hub-type">North-Central Hub · Primary</div>
+        </div>
+        <div class="hub-body">
+          <div class="hub-detail"><span>📍</span><span>Plot 15, Idu Industrial District, Abuja</span></div>
+          <div class="hub-detail"><span>⚡</span><span>Same-day delivery within FCT</span></div>
+          <div class="hub-detail"><span>🏍️</span><span>300+ active riders</span></div>
+          <div class="hub-detail"><span>📦</span><span>Warehousing available (6,500 sqm)</span></div>
+          <div class="hub-detail"><span>🕐</span><span>Operations: 6AM – 10PM daily</span></div>
+          <div class="hub-detail"><span>📞</span><span>Abuja line: 0800-SWIFT-ABJ</span></div>
+        </div>
+      </div>
+      <div class="hub-card fade-in">
+        <div class="hub-header">
+          <div class="hub-city">⚓ Port Harcourt</div>
+          <div class="hub-type">South-South Hub · Primary</div>
+        </div>
+        <div class="hub-body">
+          <div class="hub-detail"><span>📍</span><span>Trans-Amadi Industrial Layout, PH</span></div>
+          <div class="hub-detail"><span>⚡</span><span>Same-day delivery within PH Metro</span></div>
+          <div class="hub-detail"><span>🏍️</span><span>250+ active riders</span></div>
+          <div class="hub-detail"><span>📦</span><span>Warehousing available (4,000 sqm)</span></div>
+          <div class="hub-detail"><span>🕐</span><span>Operations: 6AM – 10PM daily</span></div>
+          <div class="hub-detail"><span>📞</span><span>PH line: 0800-SWIFT-PHC</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ALL STATES -->
+<section class="all-states">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-label">Full Coverage Map</div>
+      <h2 class="section-title">All <em>36 States</em> + FCT</h2>
+      <p class="section-sub">Click any state to see estimated delivery timelines from Lagos.</p>
+    </div>
+
+    <div class="legend fade-in">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--blue);"></div>Mega Hub (Same-Day Available)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--orange);"></div>Express Zone (Next-Day Guaranteed)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#9ca3af;"></div>Standard Zone (2–3 Days)</div>
+    </div>
+
+    <div class="states-section fade-in">
+      <div class="zone-title">🏙️ Southwest</div>
+      <div class="states-flex">
+        <span class="state-pill hub">Lagos (Hub)</span>
+        <span class="state-pill express">Ogun — Next-Day</span>
+        <span class="state-pill express">Oyo (Ibadan) — Next-Day</span>
+        <span class="state-pill express">Osun — Next-Day</span>
+        <span class="state-pill express">Ondo — Next-Day</span>
+        <span class="state-pill express">Ekiti — 1–2 Days</span>
+      </div>
+    </div>
+    <div class="states-section fade-in">
+      <div class="zone-title">🏛️ North-Central</div>
+      <div class="states-flex">
+        <span class="state-pill hub">Abuja FCT (Hub)</span>
+        <span class="state-pill express">Niger — Next-Day</span>
+        <span class="state-pill express">Kogi — Next-Day</span>
+        <span class="state-pill express">Kwara — Next-Day</span>
+        <span class="state-pill standard">Nasarawa — 1–2 Days</span>
+        <span class="state-pill standard">Benue — 1–2 Days</span>
+        <span class="state-pill standard">Plateau (Jos) — 2 Days</span>
+      </div>
+    </div>
+    <div class="states-section fade-in">
+      <div class="zone-title">⚓ South-South</div>
+      <div class="states-flex">
+        <span class="state-pill hub">Rivers (PH Hub)</span>
+        <span class="state-pill express">Delta (Warri) — Next-Day</span>
+        <span class="state-pill express">Edo (Benin City) — Next-Day</span>
+        <span class="state-pill express">Bayelsa — 1–2 Days</span>
+        <span class="state-pill standard">Cross River (Calabar) — 1–2 Days</span>
+        <span class="state-pill standard">Akwa Ibom — 1–2 Days</span>
+      </div>
+    </div>
+    <div class="states-section fade-in">
+      <div class="zone-title">🌅 Southeast</div>
+      <div class="states-flex">
+        <span class="state-pill express">Enugu — Next-Day</span>
+        <span class="state-pill express">Anambra (Onitsha) — Next-Day</span>
+        <span class="state-pill express">Imo (Owerri) — Next-Day</span>
+        <span class="state-pill standard">Abia (Aba) — 1–2 Days</span>
+        <span class="state-pill standard">Ebonyi — 2 Days</span>
+      </div>
+    </div>
+    <div class="states-section fade-in">
+      <div class="zone-title">🌄 Northwest</div>
+      <div class="states-flex">
+        <span class="state-pill express">Kano — Express Zone</span>
+        <span class="state-pill express">Kaduna — Express Zone</span>
+        <span class="state-pill standard">Katsina — 2 Days</span>
+        <span class="state-pill standard">Sokoto — 2–3 Days</span>
+        <span class="state-pill standard">Kebbi — 2–3 Days</span>
+        <span class="state-pill standard">Zamfara — 2–3 Days</span>
+        <span class="state-pill standard">Jigawa — 2–3 Days</span>
+      </div>
+    </div>
+    <div class="states-section fade-in">
+      <div class="zone-title">🌾 Northeast</div>
+      <div class="states-flex">
+        <span class="state-pill standard">Bauchi — 2 Days</span>
+        <span class="state-pill standard">Gombe — 2–3 Days</span>
+        <span class="state-pill standard">Adamawa — 2–3 Days</span>
+        <span class="state-pill standard">Taraba — 2–3 Days</span>
+        <span class="state-pill standard">Yobe — 2–3 Days</span>
+        <span class="state-pill standard">Borno (Maiduguri) — 3 Days</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-banner">
+  <h2>Ship to Any State in Nigeria Today 🗺️</h2>
+  <p>Same-day in hub cities. Nationwide guaranteed delivery for every state.</p>
+  <div class="cta-banner-btns">
+    <a href="booking.html" class="btn-white">Book a Delivery</a>
+    <a href="pricing.html" class="btn-outline-white">See Pricing</a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><a href="index.html" class="logo"><div class="logo-icon"></div><span class="logo-text">Swift<span>Move</span></span></a><p class="footer-tagline">Delivering Speed, Safety, and Trust across Nigeria.</p><div class="footer-socials"><a href="#" class="social-btn">in</a><a href="#" class="social-btn">𝕏</a><a href="#" class="social-btn">f</a><a href="#" class="social-btn">▶</a><a href="#" class="social-btn">📷</a></div></div>
+    <div><h4>Services</h4><ul><li><a href="services.html">Same-Day Delivery</a></li><li><a href="services.html">eCommerce Fulfillment</a></li><li><a href="services.html">Last-Mile Delivery</a></li><li><a href="services.html">Corporate Logistics</a></li><li><a href="services.html">Warehousing</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="#">About SwiftMove</a></li><li><a href="#">Careers</a></li><li><a href="how-it-works.html">How It Works</a></li><li><a href="coverage.html">Coverage Map</a></li><li><a href="#">Blog</a></li></ul></div>
+    <div><h4>Contact</h4><div class="footer-contact"><div class="contact-item"><span>📞</span><span>0800-SWIFTMOVE</span></div><div class="contact-item"><span>📧</span><span>hello@swiftmovelogistics.ng</span></div><div class="contact-item"><span>💬</span><span>WhatsApp: +234 801 234 5678</span></div><div class="contact-item"><span>📍</span><span>7 Logistics Way, Ikeja, Lagos</span></div></div></div>
+  </div>
+  <div class="footer-bottom"><span>© 2025 SwiftMove Logistics Ltd. All rights reserved.</span><span>Privacy Policy · Terms of Service</span></div>
+</footer>
+
+<div class="modal-overlay" id="trackModal"><div class="modal"><button class="modal-close" onclick="closeTrackModal()">✕</button><h3>📡 Parcel Tracking</h3><p>Live status for: <strong id="modalTrackId">SW-2025-8834</strong></p><div class="track-result-details"><div class="track-status-badge">● In Transit — On Schedule</div><div class="track-detail-row"><strong>From</strong><span>Ikeja, Lagos</span></div><div class="track-detail-row"><strong>To</strong><span>Garki, Abuja</span></div><div class="track-detail-row"><strong>Est. Arrival</strong><span>Today, 4:30 PM</span></div></div></div></div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
